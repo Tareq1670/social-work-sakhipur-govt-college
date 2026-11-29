@@ -1,0 +1,609 @@
+/* -----------------------------------------------------------------------------
+ * Notice detail — full-page counterpart of the notice board preview.
+ *
+ * The sheet below mirrors `.ntc-detail-card` (notices.css): the same centred
+ * letterhead, dashed memo/date strip, prose, seal and signature — scaled up for
+ * the wider reading column. All styles are scoped to
+ * `.ndc-*` classes so the stylesheet is harmless after a client-side navigation
+ * away from /notices/[id] (Next.js keeps global CSS loaded).
+ * --------------------------------------------------------------------------- */
+
+.ndc-page {
+  padding-block: 26px 54px;
+}
+
+.ndc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 26px;
+  align-items: start;
+}
+
+.ndc-main {
+  min-width: 0;
+}
+
+.ndc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ndc-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--c-muted);
+}
+
+.ndc-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--c-muted);
+}
+
+.ndc-breadcrumb a:hover {
+  color: var(--c-accent-strong);
+  text-decoration: underline;
+}
+
+.ndc-breadcrumb svg {
+  width: 11px;
+  height: 11px;
+}
+
+.ndc-important {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--c-danger-line);
+  border-radius: var(--radius-sm);
+  background: var(--c-danger-bg);
+  color: var(--c-danger-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ndc-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-muted);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.ndc-back:hover {
+  color: var(--c-accent-strong);
+  transform: translateX(-3px);
+}
+
+.ndc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Action bar sits directly under the notice sheet — never on paper. */
+.ndc-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 18px;
+  padding: 16px 20px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-card);
+}
+
+.ndc-action-hint {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ----------------------------- The notice sheet --------------------------- */
+
+.ndc-sheet {
+  --font-notice-serif: "Noto Serif Bengali", "Tiro Bangla", Georgia,
+    "SolaimanLipi", "Kalpurush", "Times New Roman", serif;
+
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  color: var(--c-text);
+}
+
+/* Same faint institutional watermark as the board preview. */
+.ndc-watermark {
+  position: absolute;
+  top: -24px;
+  right: -24px;
+  width: 150px;
+  height: 150px;
+  color: var(--c-primary);
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.ndc-watermark svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Centred letterhead — identical text and rules to `.ntc-letterhead`. */
+.ndc-letterhead {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  border-bottom: 1px dashed var(--c-line);
+  padding: 24px 28px 18px;
+}
+
+.ndc-government {
+  display: block;
+  margin: 0;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ndc-department {
+  margin: 6px 0 3px;
+  color: var(--c-primary);
+  font-family: var(--font-notice-serif);
+  font-size: clamp(19px, 2.2vw, 24px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.ndc-college {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 12px;
+}
+
+.ndc-letterhead-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--c-line);
+  color: var(--c-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ndc-reference {
+  display: inline-block;
+  padding: 2px 6px;
+  border: 1px solid var(--c-line);
+  border-radius: 4px;
+  background: var(--c-bg);
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--c-primary);
+}
+
+.ndc-letterhead-date time {
+  color: var(--c-text);
+}
+
+/* Body column mirrors `.ntc-detail-body` at reading width. */
+.ndc-detail-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 28px 28px;
+}
+
+.ndc-title {
+  margin: 0;
+  color: var(--c-primary);
+  font-family: var(--font-notice-serif);
+  font-size: clamp(21px, 2.8vw, 28px);
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.ndc-prose {
+  color: var(--c-text);
+  font-size: clamp(14px, 1.1vw, 15.5px);
+  line-height: 1.9;
+}
+
+.ndc-prose p {
+  margin: 0 0 10px;
+  white-space: pre-line;
+}
+
+.ndc-prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Attachments reuse the preview's media card treatment. */
+.ndc-attachments {
+  padding-top: 18px;
+  border-top: 1px dashed var(--c-line);
+}
+
+.ndc-section-title {
+  margin: 0 0 12px;
+  color: var(--c-primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ndc-detail-media {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+}
+
+.ndc-detail-media img {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  background: #f8fafc;
+}
+
+.ndc-media-count {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #0c3823db;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.ndc-attachment-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ndc-figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-sm);
+  background: #fff;
+}
+
+.ndc-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 260px;
+  object-fit: contain;
+  background: #f8fafc;
+}
+
+.ndc-figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-top: 1px solid var(--c-line);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-muted);
+}
+
+.ndc-download,
+.ndc-primary-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--c-accent-strong);
+  font-weight: 700;
+}
+
+.ndc-download:hover,
+.ndc-primary-download:hover {
+  text-decoration: underline;
+}
+
+.ndc-primary-download {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+/* Seal + signature, matching `.ntc-sign` / `.ntc-stamp`. */
+.ndc-sign {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--c-line);
+}
+
+.ndc-stamp {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 78px;
+  height: 78px;
+  border: 2px dashed #9fbfb0;
+  border-radius: 50%;
+  color: var(--c-primary);
+  text-align: center;
+  transform: rotate(-6deg);
+}
+
+.ndc-stamp b {
+  letter-spacing: 0.08em;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.ndc-stamp span {
+  opacity: 0.8;
+  font-size: 8px;
+}
+
+.ndc-sign-copy {
+  min-width: 0;
+  text-align: right;
+}
+
+.ndc-sign-name {
+  margin: 0;
+  color: var(--c-primary);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ndc-sign-role {
+  margin: 2px 0 0;
+  color: var(--c-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ----------------------------- Responsive ------------------------------ */
+
+@media (max-width: 1023px) {
+  .ndc-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail-aside.ndc-aside {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .ndc-page {
+    padding-block: 16px 40px;
+  }
+
+  .ndc-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ndc-action-bar {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 14px 16px;
+  }
+
+  .ndc-actions {
+    width: 100%;
+  }
+
+  .ndc-actions .button {
+    flex: 1 1 auto;
+  }
+
+  .ndc-letterhead {
+    padding: 18px 16px 14px;
+  }
+
+  .ndc-letterhead-meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ndc-detail-body {
+    padding: 18px 16px 22px;
+  }
+
+  .ndc-attachment-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ndc-sign {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ndc-sign-copy {
+    text-align: left;
+  }
+}
+
+/* -------------------------------- Print --------------------------------- */
+/* Only #notice-print-area reaches paper. The :has() guard keeps these rules
+   inert on other routes even though Next.js retains global CSS after a client
+   navigation; the body class is the JS-assisted fallback for older engines. */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm 14mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #111827 !important;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .site-header,
+  .page-hero,
+  .portal-footer,
+  .ndc-no-print,
+  .detail-aside,
+  .detail-actions,
+  .back-link,
+  .ndc-watermark {
+    display: none !important;
+  }
+
+  /* Let the sheet anchor to the page rather than a transformed/clipped shell. */
+  .portal-shell,
+  .portal-body,
+  .ndc-page,
+  .ndc-layout,
+  .ndc-main {
+    position: static !important;
+    overflow: visible !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  :is(body:has(#notice-print-area), body.print-notice-active) * {
+    visibility: hidden !important;
+  }
+
+  :is(body:has(#notice-print-area), body.print-notice-active) #notice-print-area,
+  :is(body:has(#notice-print-area), body.print-notice-active) #notice-print-area * {
+    visibility: visible !important;
+  }
+
+  #notice-print-area {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    color: #111827 !important;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", sans-serif !important;
+  }
+
+  #notice-print-area * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  #notice-print-area a {
+    color: #111827 !important;
+    text-decoration: none !important;
+  }
+
+  #notice-print-area .ndc-download,
+  #notice-print-area .ndc-primary-download {
+    display: none !important;
+  }
+
+  /* Crisp dark ink on white even when HeroUI's `.dark` tokens are active. */
+  #notice-print-area .ndc-title,
+  #notice-print-area .ndc-department {
+    font-family: "Noto Serif Bengali", "Tiro Bangla", Georgia, "SolaimanLipi",
+      "Times New Roman", serif !important;
+  }
+
+  #notice-print-area .ndc-reference {
+    font-family: ui-monospace, "Courier New", monospace !important;
+    background: #fff !important;
+    border: 1px solid #9ca3af !important;
+    color: #111827 !important;
+  }
+
+  #notice-print-area .ndc-stamp {
+    border-color: #6b7280 !important;
+    color: #111827 !important;
+    transform: none !important;
+  }
+
+  #notice-print-area .ndc-prose,
+  #notice-print-area .ndc-government,
+  #notice-print-area .ndc-college,
+  #notice-print-area .ndc-letterhead-meta,
+  #notice-print-area .ndc-letterhead-date time,
+  #notice-print-area .ndc-sign-name,
+  #notice-print-area .ndc-sign-role,
+  #notice-print-area .ndc-section-title,
+  #notice-print-area .ndc-figure figcaption {
+    color: #1f2937 !important;
+  }
+
+  #notice-print-area .ndc-prose p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  #notice-print-area .ndc-letterhead,
+  #notice-print-area .ndc-detail-media,
+  #notice-print-area .ndc-figure,
+  #notice-print-area .ndc-sign {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #notice-print-area .ndc-detail-media img,
+  #notice-print-area .ndc-figure img {
+    max-height: none !important;
+    border: 1px solid #d1d5db;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ndc-back {
+    transition: none;
+  }
+}

@@ -1,0 +1,20 @@
+import ReportForm from "@/components/dashboard/ReportForm";
+import ReportManageList from "@/components/dashboard/ReportManageList";
+import YearwiseStudentReports from "@/components/dashboard/YearwiseStudentReports";
+
+export default function ModeratorReportsPage() {
+  return (
+    <>
+      <div className="dash-page-head">
+        <h1>শিক্ষার্থী রিপোর্ট</h1>
+        <p>শিক্ষকদের জমা দেওয়া রিপোর্ট দেখুন এবং প্রয়োজনে নতুন রিপোর্ট দাখিল করুন।</p>
+      </div>
+      <div className="dash-card dash-card-pad" style={{ marginBottom: 20 }}>
+        <h2 className="dash-card-title">নতুন রিপোর্ট</h2>
+        <ReportForm />
+      </div>
+      <YearwiseStudentReports />
+      <ReportManageList role="moderator" head={false} />
+    </>
+  );
+}

@@ -1,0 +1,161 @@
+/* -----------------------------------------------------------------------------
+ * ConfirmDialog — styling for the shared HeroUI `AlertDialog` wrapper.
+ *
+ * Why these rules are scoped and unlayered:
+ * `portal.css` ships an UNLAYERED `* { margin: 0; padding: 0 }` reset. Unlayered
+ * declarations outrank every `@layer`, so they silently zero out both Tailwind
+ * utility spacing and HeroUI's own component padding on the dialog. Declaring
+ * these under `.confirm-dialog` (a plain class, not inside a layer) lets them win
+ * over the reset and over HeroUI's layered defaults while leaving page-wide
+ * spacing untouched.
+ *
+ * Breakpoint note: 640px (Tailwind `sm`) is the mobile/desktop cutover, matching
+ * HeroUI's own `sm:` usage on the container and dialog.
+ * --------------------------------------------------------------------------- */
+
+/* Backdrop: clean brand-tinted scrim with a soft blur. --------------------- */
+.confirm-dialog.alert-dialog__backdrop {
+  background-color: color-mix(in srgb, var(--c-primary-deep) 55%, transparent);
+  -webkit-backdrop-filter: blur(8px) saturate(115%);
+  backdrop-filter: blur(8px) saturate(115%);
+}
+
+/* Container: gutter + horizontal/vertical centering on every viewport. ----- */
+.confirm-dialog .alert-dialog__container {
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* Dialog card ------------------------------------------------------------- */
+.confirm-dialog .alert-dialog__dialog {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  box-shadow: var(--elev-3);
+}
+
+/* Close trigger must also meet the 44px target size. */
+.confirm-dialog .alert-dialog__close-trigger {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+/* Header: icon and title on one row, reserving room for the 44px close
+ * button (positioned 1rem from the top-right corner). --------------------- */
+.confirm-dialog .alert-dialog__header {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  padding-inline-end: 3.25rem;
+  text-align: start;
+}
+
+.confirm-dialog .alert-dialog__heading {
+  line-height: var(--lh-tight);
+}
+
+/* Body: restore the header→body rhythm the reset erased. ------------------ */
+.confirm-dialog .alert-dialog__body {
+  margin: 0;
+  padding: 0;
+  font-size: 0.9375rem;
+  line-height: var(--lh-ui);
+}
+
+.confirm-dialog .alert-dialog__header + .alert-dialog__body {
+  margin-top: 0.875rem;
+}
+
+/* Footer: actions sit on one right-aligned row on desktop. ---------------- */
+.confirm-dialog .alert-dialog__footer {
+  margin-top: 1.375rem;
+  gap: 0.5rem;
+}
+
+/* Desktop / tablet -------------------------------------------------------- */
+@media (min-width: 640px) {
+  .confirm-dialog .alert-dialog__container {
+    padding: 2.5rem;
+  }
+
+  .confirm-dialog .alert-dialog__dialog {
+    max-width: 25rem; /* 400px */
+    padding: 1.5rem;
+  }
+}
+
+/* Phones: stack full-width buttons, primary action last so it sits closest to
+ * the thumb. -------------------------------------------------------------- */
+@media (max-width: 639px) {
+  .confirm-dialog .alert-dialog__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .confirm-dialog .alert-dialog__footer > * {
+    width: 100%;
+  }
+}
+
+/* Action buttons ----------------------------------------------------------
+ * `portal.css` carries an UNLAYERED `button { background: none; color: inherit }`
+ * plus `* { padding: 0 }`. Both outrank HeroUI's layered `.button` styles, so
+ * every button in the dialog renders as bare, unpadded text — the destructive
+ * action included. Restore a proper button shell here, scoped to the footer. */
+
+.confirm-dialog .alert-dialog__footer .button {
+  min-height: 44px;
+  padding-inline: 1rem;
+  border-radius: var(--radius-control);
+  font-weight: 700;
+}
+
+/* Destructive confirm — solid danger red so it reads unmistakably as unsafe. */
+.confirm-dialog .alert-dialog__footer .button--danger {
+  background-color: var(--c-danger);
+  color: #ffffff;
+}
+
+.confirm-dialog .alert-dialog__footer .button--danger:hover,
+.confirm-dialog .alert-dialog__footer .button--danger[data-hovered="true"] {
+  background-color: color-mix(in srgb, var(--c-danger) 88%, #000000);
+}
+
+.confirm-dialog .alert-dialog__footer .button--danger:active,
+.confirm-dialog .alert-dialog__footer .button--danger[data-pressed="true"] {
+  background-color: color-mix(in srgb, var(--c-danger) 80%, #000000);
+}
+
+/* Non-destructive confirm shares the app's single primary action colour. */
+.confirm-dialog .alert-dialog__footer .button--primary {
+  background-color: var(--c-action);
+  color: var(--c-on-action);
+}
+
+.confirm-dialog .alert-dialog__footer .button--primary:hover,
+.confirm-dialog .alert-dialog__footer .button--primary[data-hovered="true"] {
+  background-color: var(--c-action-hover);
+}
+
+/* Cancel stays quiet (ghost) so the confirm colour dominates. */
+.confirm-dialog .alert-dialog__footer .button--tertiary {
+  color: var(--c-text);
+}
+
+.confirm-dialog .alert-dialog__footer .button--tertiary:hover,
+.confirm-dialog .alert-dialog__footer .button--tertiary[data-hovered="true"] {
+  background-color: color-mix(in srgb, var(--c-text) 8%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confirm-dialog.alert-dialog__backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

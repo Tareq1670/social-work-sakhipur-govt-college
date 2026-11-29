@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+/* -----------------------------------------------------------------------------
+ * Brand bridge for HeroUI.
+ * HeroUI's default theme ships a blue `--accent`, so its `variant="primary"`
+ * button (modal save, confirm dialogs) rendered as a second, unrelated primary
+ * colour next to `.solid-action`. Pointing every accent-driven HeroUI surface
+ * at the shared action tokens gives the app exactly one primary style.
+ * Unlayered on purpose: HeroUI declares these inside `@layer base`.
+ * --------------------------------------------------------------------------- */
+:root {
+  --accent: var(--c-action);
+  --accent-foreground: var(--c-on-action);
+  --accent-hover: var(--c-action-hover);
+  --accent-soft: color-mix(in oklab, var(--c-action) 14%, transparent);
+  --accent-soft-hover: color-mix(in oklab, var(--c-action) 20%, transparent);
+  --accent-soft-foreground: var(--c-text);
+  --focus: var(--c-action);
+}
+
+/* -----------------------------------------------------------------------------
+ * Semantic token bridge (light mode only).
+ * The dashboard is built on the portal `--c-*` palette, but HeroUI primitives
+ * (Chip, Button, Input/TextArea, Modal, Drawer) and the Tailwind token utilities
+ * (`bg-surface`, `border-border`, `text-muted`, `bg-danger-soft`, …) read
+ * HeroUI's own semantic variables. Pointing those at the same palette gives the
+ * two systems one set of colours instead of two near-identical greys.
+ *
+ * Scoped to light mode on purpose: `.dark` / `[data-theme="dark"]` keep HeroUI's
+ * dark values so enabling dark mode later needs no changes here. Unlayered so it
+ * beats HeroUI's `@layer base` declarations.
+ * --------------------------------------------------------------------------- */
+:root:not(.dark):not([data-theme="dark"]) {
+  --background: var(--c-bg);
+  --foreground: var(--c-text);
+
+  --surface: var(--c-card);
+  --surface-foreground: var(--c-text);
+  --surface-secondary: var(--c-bg);
+  --surface-secondary-foreground: var(--c-text);
+  --surface-tertiary: var(--c-input-bg);
+  --surface-tertiary-foreground: var(--c-text);
+  --overlay: var(--c-card);
+  --overlay-foreground: var(--c-text);
+
+  --muted: var(--c-muted);
+  --border: var(--c-line);
+  --separator: var(--c-line);
+
+  --default: var(--tone-neutral-bg);
+  --default-foreground: var(--c-text);
+  --default-soft: var(--tone-neutral-bg);
+  --default-soft-foreground: var(--tone-neutral-fg);
+
+  --field-background: var(--c-input-bg);
+  --field-foreground: var(--c-text);
+  --field-placeholder: var(--c-placeholder);
+  --field-border: var(--c-line);
+
+  --success: var(--c-accent);
+  --success-foreground: var(--c-on-primary);
+  --success-soft: var(--tone-success-bg);
+  --success-soft-foreground: var(--tone-success-fg);
+
+  --warning: var(--c-gold);
+  --warning-foreground: var(--c-text);
+  --warning-soft: var(--tone-warning-bg);
+  --warning-soft-foreground: var(--tone-warning-fg);
+
+  --danger: var(--c-danger);
+  --danger-foreground: var(--c-on-primary);
+  --danger-soft: var(--c-danger-bg);
+  --danger-soft-foreground: var(--c-danger-text);
+
+  --surface-shadow: var(--elev-1);
+  --overlay-shadow: var(--elev-3);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* Geist ships a Latin subset only, so every stack below lists the Bangla
+   webfont actually served by portal.css (Hind Siliguri) next, then the well
+   known system Bangla fonts (Noto Sans Bengali on Android/Linux, Nirmala UI
+   on Windows) before generic fallbacks — no glyph ever drops to an arbitrary
+   system face mid-sentence.
+   Declared on html AND body and left unlayered on purpose: Tailwind/HeroUI
+   ship their preflight inside @layer base, and unlayered rules win over any
+   layer regardless of specificity. */
+html,
+body {
+  font-family: var(--font-geist-sans), "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee {
+  display: inline-block;
+  animation: marquee 25s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
