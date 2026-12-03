@@ -2,6 +2,7 @@
 
 import { Suspense, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   FaCheck,
@@ -239,7 +240,16 @@ export default function AuthPage({ mode = "login" }) {
     <div className="auth-page">
       <aside className="auth-left">
         <Link href="/" className="auth-brand">
-          <div className="brand-icon">SG</div>
+          <span className="brand-icon">
+            <Image
+              src="/Images/main-logo.jpg"
+              alt="সখিপুর সরকারি কলেজের প্রতীক"
+              width={46}
+              height={46}
+              sizes="46px"
+              loading="eager"
+            />
+          </span>
           <b>সখিপুর সরকারি কলেজ</b>
         </Link>
 

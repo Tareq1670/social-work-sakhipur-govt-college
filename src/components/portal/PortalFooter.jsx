@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FaMapMarkerAlt } from "react-icons/fa";
+import FooterBrand from "@/components/shared/FooterBrand";
 import { sideLink } from "@/data/seed";
 
 export default function PortalFooter() {
@@ -7,8 +8,7 @@ export default function PortalFooter() {
     <footer className="portal-footer">
       <div className="portal-footer-main">
         <div className="portal-footer-brand">
-          <h4>সখিপুর সরকারি কলেজ</h4>
-          <p className="fs-6 mb-1 fw-semibold">সমাজকর্ম বিভাগ</p>
+          <FooterBrand />
           <p>
             জ্ঞান, দক্ষতা ও মানবিক মূল্যবোধের সমন্বয়ে দক্ষ সমাজকর্মী তৈরির
             প্রতিশ্রুতি। এই পোর্টাল থেকে নোটিশ, ব্লগ, অ্যাসাইনমেন্ট ও ক্লাস রুটিন

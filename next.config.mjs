@@ -1,8 +1,36 @@
 /** @type {import('next').NextConfig} */
-const API_ORIGIN = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000").replace(
-  /\/+$/,
-  ""
-);
+const configuredApiOrigin = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "");
+
+// A localhost rewrite "works" at build time and then fails silently on Vercel.
+// Fail the deployment with an actionable message instead. Local dev (no
+// VERCEL env) keeps the localhost fallback for the running Express server.
+if (!configuredApiOrigin && process.env.VERCEL) {
+  throw new Error(
+    "NEXT_PUBLIC_API_URL must be set to the public Render API origin before building on Vercel."
+  );
+}
+const API_ORIGIN = configuredApiOrigin ?? "http://localhost:5000";
+
+// Hosts allowed through the Next image optimizer. ImageBB is where every
+// user upload lands; Unsplash backs the seeded landing content; Cloudinary is
+// included for API-provided content. Add more hosts without a code change via
+// NEXT_PUBLIC_EXTRA_IMAGE_HOSTS (comma separated, set at build time).
+const IMAGE_HOSTS = [
+  "images.unsplash.com",
+  "i.ibb.co",
+  "res.cloudinary.com",
+  ...(process.env.NEXT_PUBLIC_EXTRA_IMAGE_HOSTS ?? "")
+    .split(",")
+    .map((host) => host.trim())
+    .filter(Boolean),
+];
+
+const remotePatterns = [...new Set(IMAGE_HOSTS)].map((hostname) => ({
+  protocol: "https",
+  hostname,
+  port: "",
+  pathname: "/**",
+}));
 
 const nextConfig = {
   // Proxy API calls through the Next server so the browser only ever talks to
@@ -25,29 +53,10 @@ const nextConfig = {
     // Next 16 requires an explicit quality allowlist; 75 is the only value the
     // app requests via `optimizedImageUrl` (TASK 6.4).
     qualities: [75],
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-        port: "",
-        pathname: "/**",
-      },
-      {
-        // ImageBB hosts every user-uploaded image (avatars, blog/notice/
-        // assignment photos). Routing them through the optimizer resizes the
-        // multi-MB originals down to the requested `w` (TASK 6.4).
-        protocol: "https",
-        hostname: "i.ibb.co",
-        port: "",
-        pathname: "/**",
-      },
-      {
-        protocol: "http",
-        hostname: "localhost",
-        port: "5000",
-        pathname: "/uploads/**",
-      },
-    ],
+    // Uploaded images are ImageBB URLs; routing them through the optimizer
+    // resizes multi-MB originals to the requested `w` instead of shipping them
+    // raw. There is no local /uploads route — uploads go to ImageBB.
+    remotePatterns,
   },
 };
 

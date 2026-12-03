@@ -3,20 +3,51 @@ import { jwt } from "better-auth/plugins";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { MongoClient } from "mongodb";
 
-const client = new MongoClient(process.env.MONGODB_URI);
+const MONGODB_URI = process.env.MONGODB_URI;
+if (!MONGODB_URI) {
+  throw new Error("MONGODB_URI is required by Better Auth (client/src/lib/auth.js).");
+}
+
+// Better Auth also reads these from the environment itself; passing them
+// explicitly makes the deployed origin unambiguous for cookies and JWKS.
+const AUTH_URL = (
+  process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_BETTER_AUTH_URL || ""
+).replace(/\/+$/, "");
+const IS_PRODUCTION = process.env.NODE_ENV === "production";
+const TRUSTED_ORIGINS = (process.env.BETTER_AUTH_TRUSTED_ORIGINS ?? "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+const client = new MongoClient(MONGODB_URI);
 await client.connect();
 // Prefer an explicit database name from the URI when present; fall back to
 // the driver default so a comma-separated Atlas host list (which WHATWG
 // `new URL()` rejects) never breaks startup.
 let dbName = "";
 try {
-  dbName = new URL(process.env.MONGODB_URI).pathname.replace(/^\//, "");
+  dbName = new URL(MONGODB_URI).pathname.replace(/^\//, "");
 } catch {
   dbName = "";
 }
 const db = dbName ? client.db(dbName) : client.db();
 
 export const auth = betterAuth({
+  ...(AUTH_URL ? { baseURL: AUTH_URL } : {}),
+  ...(TRUSTED_ORIGINS.length ? { trustedOrigins: TRUSTED_ORIGINS } : {}),
+  // Cross-site production sessions need Secure + SameSite=None. In dev the
+  // browser is on http://localhost, where SameSite=None without TLS is
+  // rejected, so keep the safer Lax default there. `useSecureCookies` also
+  // adds the __Secure- prefix (proxy.js reads both prefixed and bare names).
+  advanced: {
+    useSecureCookies: IS_PRODUCTION,
+    defaultCookieAttributes: {
+      httpOnly: true,
+      secure: IS_PRODUCTION,
+      sameSite: IS_PRODUCTION ? "none" : "lax",
+      path: "/",
+    },
+  },
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 8,

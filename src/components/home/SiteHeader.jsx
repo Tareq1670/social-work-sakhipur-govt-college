@@ -4,10 +4,11 @@ import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
+import { Button } from "@heroui/react";
 import Icon from "@/components/Icon";
 import ConfirmDialog from "@/components/shared/ConfirmDialog";
 import { authClient } from "@/lib/auth-client";
-import { ROLE_LABELS } from "@/utils/constants";
+import { ROLE_LABELS_BN } from "@/utils/constants";
 import { optimizedImageUrl } from "@/utils/image";
 
 // Non-critical, home-only marquee. Code-split so `react-fast-marquee` stays out
@@ -190,11 +191,18 @@ export default function SiteHeader() {
 
           <header className="brand-header">
             <div className="container brand-row">
-              <button className="brand" onClick={() => router.push("/")} aria-label="Home">
-                <div className="seal">
-                  <Icon name="graduation" size={29}/>
-                  <span>১৯৪৯</span>
-                </div>
+              <button className="brand" onClick={() => router.push("/")} aria-label="হোমপেজ">
+                <span className="seal brand-seal">
+                  <Image
+                    src="/Images/main-logo.jpg"
+                    alt="সখিপুর সরকারি কলেজের প্রতীক"
+                    width={68}
+                    height={68}
+                    className="seal-logo-img"
+                    sizes="68px"
+                    loading="eager"
+                  />
+                </span>
                 <div>
                   <strong>সখিপুর সরকারি কলেজ</strong>
                   <span>সমাজকর্ম বিভাগ</span>
@@ -214,7 +222,7 @@ export default function SiteHeader() {
         <nav className="main-nav">
           <div className={`container nav-content${isHome ? "" : " has-brand"}`}>
             {!isHome && (
-              <button className="nav-brand" onClick={() => go("/")} aria-label="Home">
+              <button className="nav-brand" onClick={() => go("/")} aria-label="হোমপেজ">
                 <span className="nav-brand-badge"><Image src="/Images/Logo-Social.jpg" alt="" width={42} height={42} /></span>
                 <span className="nav-brand-copy">
                   <strong>সমাজকর্ম বিভাগ</strong>
@@ -225,7 +233,7 @@ export default function SiteHeader() {
             <button
               className="mobile-menu"
               onClick={() => { setSearchOpen(false); setMenuOpen(!menuOpen); }}
-              aria-label="Menu"
+              aria-label="মেনু"
               aria-expanded={menuOpen}
             >
               <Icon name={menuOpen ? "x" : "menu"} size={24}/>
@@ -244,7 +252,7 @@ export default function SiteHeader() {
                       <span className="drawer-user-avatar">{renderAvatar()}</span>
                       <span className="drawer-user-copy">
                         <strong>{user.name}</strong>
-                        <small>{ROLE_LABELS[role] ?? "সদস্য"}</small>
+                        <small>{ROLE_LABELS_BN[role] ?? "সদস্য"}</small>
                       </span>
                     </div>
                     <button className="drawer-user-action" onClick={() => go("/profile")}><Icon name="user" size={16}/> আমার প্রোফাইল</button>
@@ -257,14 +265,32 @@ export default function SiteHeader() {
                   </div>
                 ) : (
                   <>
-                    <button className="drawer-login" onClick={() => go(pageWithRedirect("/auth/login"))}>Log in</button>
-                    <button className="drawer-register" onClick={() => go(pageWithRedirect("/auth/register"))}>Register</button>
+                    <Button
+                      variant="secondary"
+                      fullWidth
+                      className="drawer-login"
+                      onPress={() => go(pageWithRedirect("/auth/login"))}
+                      title="অ্যাকাউন্টে লগইন করুন"
+                    >
+                      <Icon name="user" size={16}/>
+                      <span>লগইন</span>
+                    </Button>
+                    <Button
+                      variant="primary"
+                      fullWidth
+                      className="drawer-register"
+                      onPress={() => go(pageWithRedirect("/auth/register"))}
+                      title="নতুন অ্যাকাউন্ট তৈরি করুন"
+                    >
+                      <Icon name="user" size={16}/>
+                      <span>রেজিস্ট্রেশন</span>
+                    </Button>
                   </>
                 )}
               </div>
             </div>
             <div className="nav-actions">
-              <button className="search-button" onClick={() => { setMenuOpen(false); setSearchOpen(!searchOpen); }} aria-label="Search"><Icon name="search"/></button>
+              <button className="search-button" onClick={() => { setMenuOpen(false); setSearchOpen(!searchOpen); }} aria-label="অনুসন্ধান"><Icon name="search"/></button>
               {sessionPending ? (
                 <span className="nav-auth-skeleton" aria-hidden="true" />
               ) : user ? (
@@ -288,7 +314,7 @@ export default function SiteHeader() {
                       <span className="user-menu-avatar">{renderAvatar()}</span>
                       <span className="user-menu-id">
                         <b>{user.name}</b>
-                        <small>{ROLE_LABELS[role] ?? "সদস্য"} · {user.email}</small>
+                        <small>{ROLE_LABELS_BN[role] ?? "সদস্য"} · {user.email}</small>
                       </span>
                     </div>
                     <div className="user-menu-links" role="none">
@@ -303,25 +329,42 @@ export default function SiteHeader() {
                 </div>
               ) : (
                 <>
-                  <button className="login-button" onClick={() => router.push(pageWithRedirect("/auth/login"))}><span className="login-label">Log in</span></button>
-                  <button className="register-button" onClick={() => router.push(pageWithRedirect("/auth/register"))}><span className="register-label">Register</span></button>
+                  <Button
+                    variant="outline"
+                    className="nav-auth-button nav-auth-login"
+                    onPress={() => go(pageWithRedirect("/auth/login"))}
+                    aria-label="লগইন করুন"
+                    title="অ্যাকাউন্টে লগইন করুন"
+                  >
+                    <Icon name="user" size={16}/>
+                    <span>লগইন</span>
+                  </Button>
+                  <Button
+                    variant="primary"
+                    className="nav-auth-button nav-auth-register"
+                    onPress={() => go(pageWithRedirect("/auth/register"))}
+                    aria-label="রেজিস্ট্রেশন করুন"
+                    title="নতুন অ্যাকাউন্ট তৈরি করুন"
+                  >
+                    <span>রেজিস্ট্রেশন</span>
+                  </Button>
                 </>
               )}
             </div>
             {menuOpen && (
-              <button className="nav-scrim" aria-label="Close menu" onClick={() => setMenuOpen(false)} />
+              <button className="nav-scrim" aria-label="মেনু বন্ধ করুন" onClick={() => setMenuOpen(false)} />
             )}
             {searchOpen && (
               <form className="search-panel" role="search" onSubmit={submitHeaderSearch}>
                 <Icon name="search" size={19}/>
                 <input
                   autoFocus
-                  aria-label="Search"
-                  placeholder="Search notices, blogs or information..."
+                  aria-label="অনুসন্ধান"
+                  placeholder="নোটিশ, ব্লগ বা তথ্য খুঁজুন..."
                   value={searchValue}
                   onChange={(event) => setSearchValue(event.target.value)}
                 />
-                <button type="button" onClick={() => setSearchOpen(false)} aria-label="Close"><Icon name="x" size={18}/></button>
+                <button type="button" onClick={() => setSearchOpen(false)} aria-label="বন্ধ করুন"><Icon name="x" size={18}/></button>
               </form>
             )}
           </div>

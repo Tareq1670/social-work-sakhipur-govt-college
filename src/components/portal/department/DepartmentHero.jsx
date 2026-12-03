@@ -6,6 +6,7 @@
 // same hero (the header carries the college name, the alias, the tagline and
 // the cover image — all of them editable from the dashboard).
 import { FaUniversity } from "react-icons/fa";
+import Image from "next/image";
 import { Photo } from "@/components/portal/DepartmentSection";
 
 export default function DepartmentHero({ info, id = "top" }) {
@@ -58,7 +59,13 @@ export default function DepartmentHero({ info, id = "top" }) {
 
         <aside className="dept-hero-seal" aria-hidden="true">
           <span className="dept-hero-seal-mark">
-            <FaUniversity />
+            <Image
+              src="/Images/Logo-Social.jpg"
+              alt=""
+              width={54}
+              height={54}
+              sizes="54px"
+            />
           </span>
           <strong>সমাজকর্ম</strong>
           <small>বিভাগ পরিচিতি</small>

@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import Icon from "@/components/Icon";
+import FooterBrand from "@/components/shared/FooterBrand";
 import { scrollTo } from "@/lib/scrollTo";
 
 export default function SiteFooter() {
@@ -11,7 +12,7 @@ export default function SiteFooter() {
     <footer id="contact">
       <div className="container footer-grid">
         <div className="footer-about">
-          <div className="footer-brand"><div className="seal small"><Icon name="graduation" size={22}/></div><div><strong>সমাজকর্ম বিভাগ</strong><span>সখিপুর সরকারি কলেজ</span></div></div>
+          <FooterBrand />
           <p>শিক্ষা, গবেষণা ও মানবিক মূল্যবোধের মাধ্যমে দক্ষ ও দায়িত্বশীল সমাজকর্মী গড়ে তোলাই আমাদের অঙ্গীকার।</p>
           <div className="socials"><button aria-label="Facebook"><Icon name="facebook" size={18}/></button><button aria-label="ওয়েবসাইট"><Icon name="globe" size={18}/></button><button aria-label="ইমেইল"><Icon name="mail" size={18}/></button></div>
         </div>

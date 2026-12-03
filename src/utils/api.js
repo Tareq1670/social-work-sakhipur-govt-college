@@ -1,4 +1,12 @@
-const API_ORIGIN = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
+const configuredApiOrigin = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "");
+
+// NEXT_PUBLIC_* values are inlined at build time. A missing value would make
+// server-side fetches hit localhost in a deployed app, so fail loudly instead.
+if (process.env.NODE_ENV === "production" && !configuredApiOrigin) {
+  throw new Error("NEXT_PUBLIC_API_URL must be set for production builds.");
+}
+
+const API_ORIGIN = configuredApiOrigin ?? "http://localhost:5000";
 
 // In the browser, talk to the Next server itself (same origin) and let the
 // rewrite in next.config.mjs forward to the API. Proxy/VPN browser extensions
