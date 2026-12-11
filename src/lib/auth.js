@@ -110,6 +110,28 @@ export const auth = betterAuth({
     user: {
       create: {
         before: async (user) => {
+          // Moderators can temporarily pause new registrations from the dashboard.
+          // Fail only when a pause is explicitly active; never block sign-up if
+          // the settings lookup itself fails.
+          let pauseDoc = null;
+          try {
+            pauseDoc = await db.collection("moderator_settings").findOne(
+              { "accessControls.pauseRegistrations": true },
+              { projection: { "accessControls.registrationPauseMessage": 1 } }
+            );
+          } catch {
+            pauseDoc = null;
+          }
+          if (pauseDoc) {
+            const custom = String(
+              pauseDoc?.accessControls?.registrationPauseMessage || ""
+            ).trim();
+            throw new Error(
+              custom ||
+                "নতুন নিবন্ধন সাময়িকভাবে বন্ধ রয়েছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।"
+            );
+          }
+
           const isTeacher = Boolean(user.designation);
           return {
             data: {

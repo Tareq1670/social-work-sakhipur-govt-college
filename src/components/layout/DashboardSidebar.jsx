@@ -21,6 +21,7 @@ import {
   FaUserCog,
   FaSignOutAlt,
   FaUniversity,
+  FaImages,
 } from "react-icons/fa";
 import { authClient } from "@/lib/auth-client";
 import { ROLE_LABELS } from "@/utils/constants";
@@ -91,6 +92,7 @@ const NAV = {
     { label: "ওভারভিউ", href: "/dashboard/admin/overview", icon: FaTachometerAlt },
     ...group("/dashboard/admin"),
     { label: "সকল ব্লগ", href: "/dashboard/admin/blogs", icon: FaNewspaper },
+    { label: "হিরো সেকশন", href: "/dashboard/admin/hero-management", icon: FaImages },
     { label: "শিক্ষার্থী", href: "/dashboard/admin/students", icon: FaUserGraduate },
     { label: "শিক্ষক", href: "/dashboard/admin/teachers", icon: FaChalkboardTeacher },
     { label: "মডারেটর", href: "/dashboard/admin/moderators", icon: FaUserShield },

@@ -10,6 +10,21 @@ import { ROLE_LABELS } from "@/utils/constants";
 import { optimizedImageUrl } from "@/utils/image";
 import "./dashboard.css";
 
+const ALLOWED_MODERATOR_LANDING_ROUTES = new Set([
+  "/dashboard/moderator",
+  "/dashboard/moderator/approvals",
+  "/dashboard/moderator/reports",
+]);
+
+function getModeratorLandingRoute() {
+  if (typeof window === "undefined") return "/dashboard/moderator/overview";
+  const stored = window.localStorage.getItem("mod.defaultLandingRoute");
+  if (stored && ALLOWED_MODERATOR_LANDING_ROUTES.has(stored)) {
+    return stored === "/dashboard/moderator" ? "/dashboard/moderator/overview" : stored;
+  }
+  return "/dashboard/moderator/overview";
+}
+
 const DASHBOARD_HOME = {
   teacher: "/dashboard/teacher/overview",
   moderator: "/dashboard/moderator/overview",
@@ -48,7 +63,11 @@ export default function DashboardLayout({ children }) {
     }
     if (user.role === "teacher" && user.isApproved !== true) return;
     if (!segment || segment !== user.role || pathname === `/dashboard/${user.role}`) {
-      router.replace(DASHBOARD_HOME[user.role] ?? "/");
+      const target =
+        user.role === "moderator"
+          ? getModeratorLandingRoute()
+          : (DASHBOARD_HOME[user.role] ?? "/");
+      router.replace(target);
     }
   }, [isPending, user, pathname, segment, router]);
 

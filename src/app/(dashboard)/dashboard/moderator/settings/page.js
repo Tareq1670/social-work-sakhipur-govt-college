@@ -1,5 +1,5 @@
-import SettingsPanel from "@/components/dashboard/SettingsPanel";
+import ModeratorSettingsPanel from "@/components/dashboard/ModeratorSettingsPanel";
 
 export default function ModeratorSettingsPage() {
-  return <SettingsPanel role="moderator" />;
+  return <ModeratorSettingsPanel />;
 }

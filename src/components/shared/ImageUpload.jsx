@@ -38,6 +38,7 @@ export default function ImageUpload({
   badgeFor,
   ariaLabel,
   ariaDescribedBy,
+  maxSizeMB,
 }) {
   const incoming = Array.isArray(value) ? value : [];
   const [images, setImages] = useState(incoming);
@@ -65,7 +66,21 @@ export default function ImageUpload({
     );
     if (picked.length === 0) return;
 
-    const files = multiple ? picked : picked.slice(0, 1);
+    // Optional cap for hosts with a hard upload limit (the hero editor uses 2 MB).
+    // Oversized files are rejected before they ever reach ImageBB.
+    const limitBytes = maxSizeMB ? maxSizeMB * 1024 * 1024 : 0;
+    const oversized = limitBytes
+      ? picked.filter((file) => file.size > limitBytes)
+      : [];
+    const accepted = picked.filter((file) => !oversized.includes(file));
+    if (oversized.length > 0) {
+      toast.error(
+        `${bn(oversized.length)} টি ছবি ${bn(maxSizeMB)} MB-এর বড়, তাই আপলোড করা যায়নি।`
+      );
+    }
+    const files = multiple ? accepted : accepted.slice(0, 1);
+    if (files.length === 0) return;
+
     setUploading(true);
     const loading = toast.loading("আপলোড হচ্ছে…");
     try {
@@ -190,8 +205,10 @@ export default function ImageUpload({
         </span>
         <span className="img-upload-hint">
           {multiple
-            ? `যত খুশি যোগ করুন · ${bn(images.length)} টি যোগ করা হয়েছে · JPG, PNG, WEBP`
-            : "JPG, PNG, WEBP"}
+            ? `যত খুশি যোগ করুন · ${bn(images.length)} টি যোগ করা হয়েছে · JPG, PNG, WEBP${
+                maxSizeMB ? ` · সর্বোচ্চ ${bn(maxSizeMB)} MB` : ""
+              }`
+            : `JPG, PNG, WEBP${maxSizeMB ? ` · সর্বোচ্চ ${bn(maxSizeMB)} MB` : ""}`}
         </span>
       </label>
     </div>
