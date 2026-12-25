@@ -22,6 +22,9 @@ export const metadata = {
   title: "সখিপুর সরকারি কলেজ — সমাজকর্ম বিভাগ",
   description:
     "সখিপুর সরকারি কলেজের সমাজকর্ম বিভাগের অফিসিয়াল শিক্ষার্থী পোর্টাল",
+  verification: {
+    google: "vzuRLOSzOiRgylq2sAl1hRVrlyWq5hoZ8V9a0MmKhSI",
+  },
 };
 
 export default function RootLayout({ children }) {
