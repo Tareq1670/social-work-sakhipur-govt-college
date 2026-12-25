@@ -1,3 +1,4 @@
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -14,5 +15,15 @@ export const metadata = buildPageMetadata({
 });
 
 export default function BlogsLayout({ children }) {
-  return children;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "হোম", path: "/" },
+          { name: "ব্লগ ও প্রকাশনা", path: "/blogs" },
+        ]}
+      />
+      {children}
+    </>
+  );
 }

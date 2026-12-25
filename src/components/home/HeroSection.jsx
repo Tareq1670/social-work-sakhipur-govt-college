@@ -43,7 +43,7 @@ function HeroSkeleton() {
       {/* The hero slides are client-fetched; give crawlers and pre-hydration
           visitors the page's single semantic <h1> while the query resolves. */}
       <h1 className="visually-hidden">
-        সমাজকর্ম বিভাগ, সখীপুর সরকারি কলেজ — Social Work Department, Sakhipur Govt. College
+        সমাজকর্ম বিভাগ, সখীপুর সরকারি কলেজ (সরকারি মুজিব কলেজ) — Social Work Department, Sakhipur Govt. College
       </h1>
       <div className="hero-slide" style={{ position: "absolute", inset: 0 }} aria-hidden="true">
         <Skeleton

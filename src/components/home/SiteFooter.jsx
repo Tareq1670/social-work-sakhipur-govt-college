@@ -13,7 +13,7 @@ export default function SiteFooter() {
       <div className="container footer-grid">
         <div className="footer-about">
           <FooterBrand />
-          <p>শিক্ষা, গবেষণা ও মানবিক মূল্যবোধের মাধ্যমে দক্ষ ও দায়িত্বশীল সমাজকর্মী গড়ে তোলাই আমাদের অঙ্গীকার।</p>
+          <p>সমাজকর্ম বিভাগ, সখীপুর সরকারি কলেজ (সরকারি মুজিব কলেজ) — Social Work Department, Sakhipur Govt. College। শিক্ষা, গবেষণা ও মানবিক মূল্যবোধের মাধ্যমে দক্ষ ও দায়িত্বশীল সমাজকর্মী গড়ে তোলাই আমাদের অঙ্গীকার।</p>
           <div className="socials"><button aria-label="Facebook"><Icon name="facebook" size={18}/></button><button aria-label="ওয়েবসাইট"><Icon name="globe" size={18}/></button><button aria-label="ইমেইল"><Icon name="mail" size={18}/></button></div>
         </div>
         <div className="footer-links"><h3>গুরুত্বপূর্ণ লিংক</h3><button onClick={() => scrollTo("notices")}>নোটিশ বোর্ড</button><button onClick={() => scrollTo("blogs")}>ব্লগ ও প্রকাশনা</button><button onClick={() => scrollTo("quick-access")}>অ্যাসাইনমেন্ট</button><button onClick={() => scrollTo("routine")}>ক্লাস রুটিন</button></div>

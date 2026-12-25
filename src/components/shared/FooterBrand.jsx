@@ -14,7 +14,7 @@ export default function FooterBrand() {
       </span>
       <div>
         <strong>সমাজকর্ম বিভাগ</strong>
-        <span>সখিপুর সরকারি কলেজ</span>
+        <span>সখিপুর সরকারি কলেজ (সরকারি মুজিব কলেজ)</span>
       </div>
     </div>
   );

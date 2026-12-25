@@ -1,3 +1,4 @@
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -15,5 +16,15 @@ export const metadata = buildPageMetadata({
 });
 
 export default function DepartmentInfoLayout({ children }) {
-  return children;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "হোম", path: "/" },
+          { name: "বিভাগ পরিচিতি", path: "/department-info" },
+        ]}
+      />
+      {children}
+    </>
+  );
 }
