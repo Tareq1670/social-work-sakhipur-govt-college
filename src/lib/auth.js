@@ -2,6 +2,7 @@ import { betterAuth } from "better-auth";
 import { jwt } from "better-auth/plugins";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { MongoClient } from "mongodb";
+import { sendPasswordResetEmail } from "./passwordResetEmail.js";
 
 const MONGODB_URI = process.env.MONGODB_URI;
 if (!MONGODB_URI) {
@@ -53,6 +54,11 @@ export const auth = betterAuth({
     minPasswordLength: 8,
     maxPasswordLength: 128,
     requireEmailVerification: false,
+    resetPasswordTokenExpiresIn: 60 * 30,
+    // Sends the real reset URL through Resend. Failures are logged server-side
+    // and swallowed by Better Auth so the HTTP response stays identical for
+    // registered and unregistered addresses.
+    sendResetPassword: sendPasswordResetEmail,
   },
   // Throttle the credential endpoints (TASK 6.5). Defaults are deliberately
   // generous; only the abusable auth paths get tight rules. `enabled: true`
@@ -66,7 +72,9 @@ export const auth = betterAuth({
       "/sign-in/email": { window: 60, max: 5 },
       "/sign-up/email": { window: 60, max: 5 },
       "/change-password": { window: 60, max: 5 },
-      "/forget-password": { window: 60, max: 3 },
+      // Better Auth exposes the request endpoint under this path; the old
+      // "/forget-password" rule never throttled real requests.
+      "/request-password-reset": { window: 60, max: 3 },
       "/reset-password": { window: 60, max: 5 },
       "/change-email": { window: 60, max: 5 },
     },
@@ -74,6 +82,9 @@ export const auth = betterAuth({
   // Local standalone Mongo (and the memory-server fallback) has no replica
   // set, so transactions are unavailable — keep them off.
   database: mongodbAdapter(db, { client, transaction: false }),
+  // Store reset/OTP lookup identifiers as SHA-256 hashes. The raw token only
+  // exists in the emailed link; a database read cannot be replayed directly.
+  verification: { storeIdentifier: "hashed" },
   user: {
     modelName: "users",
     additionalFields: {
@@ -110,9 +121,25 @@ export const auth = betterAuth({
     user: {
       create: {
         before: async (user) => {
-          // Moderators can temporarily pause new registrations from the dashboard.
-          // Fail only when a pause is explicitly active; never block sign-up if
-          // the settings lookup itself fails.
+          // Admins (and moderators) can temporarily pause new registrations from
+          // their dashboards. Fail only when a pause is explicitly active; never
+          // block sign-up if the settings lookup itself fails.
+          let adminSettings = null;
+          try {
+            adminSettings = await db.collection("admin_settings").findOne(
+              { key: "main" },
+              {
+                projection: {
+                  "accessControls.pauseRegistrations": 1,
+                  "accessControls.registrationPauseMessage": 1,
+                  "portalDefaults.requireTeacherApproval": 1,
+                },
+              }
+            );
+          } catch {
+            adminSettings = null;
+          }
+
           let pauseDoc = null;
           try {
             pauseDoc = await db.collection("moderator_settings").findOne(
@@ -122,22 +149,33 @@ export const auth = betterAuth({
           } catch {
             pauseDoc = null;
           }
-          if (pauseDoc) {
-            const custom = String(
+
+          const adminPaused =
+            adminSettings?.accessControls?.pauseRegistrations === true;
+          if (adminPaused || pauseDoc) {
+            const adminMessage = String(
+              adminSettings?.accessControls?.registrationPauseMessage || ""
+            ).trim();
+            const moderatorMessage = String(
               pauseDoc?.accessControls?.registrationPauseMessage || ""
             ).trim();
             throw new Error(
-              custom ||
+              (adminPaused ? adminMessage : "") ||
+                moderatorMessage ||
                 "নতুন নিবন্ধন সাময়িকভাবে বন্ধ রয়েছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।"
             );
           }
 
           const isTeacher = Boolean(user.designation);
+          // Admins can lift the manual-approval step for new teachers; the
+          // default stays "teacher accounts need approval".
+          const requireTeacherApproval =
+            adminSettings?.portalDefaults?.requireTeacherApproval !== false;
           return {
             data: {
               ...user,
               role: isTeacher ? "teacher" : "student",
-              isApproved: !isTeacher,
+              isApproved: isTeacher ? !requireTeacherApproval : true,
               isBlocked: false,
               department: user.department || "Social Work",
             },

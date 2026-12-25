@@ -7,9 +7,10 @@ import Reveal from "@/components/home/Reveal";
 import SectionHeading from "@/components/home/SectionHeading";
 import { apiFetch } from "@/utils/api";
 import { banglaDateParts } from "@/utils/banglaDate";
+import LoadingSkeleton from "@/components/shared/LoadingSkeleton";
 
 export default function NoticesSection() {
-  const { data } = useQuery({
+  const { data, isPending } = useQuery({
     queryKey: ["home-notices"],
     queryFn: async () => {
       const res = await apiFetch("/api/notices?page=1&limit=3");
@@ -32,7 +33,10 @@ export default function NoticesSection() {
           </Link>
         </Reveal>
         <div className="notice-grid">
-          {notices.map((notice, index) => {
+          {isPending ? (
+            <LoadingSkeleton variant="home-notice" count={3} />
+          ) : (
+            notices.map((notice, index) => {
             const { day, month } = banglaDateParts(
               notice.publishDate ?? notice.createdAt
             );
@@ -62,7 +66,8 @@ export default function NoticesSection() {
                 </Link>
               </Reveal>
             );
-          })}
+          })
+          )}
         </div>
       </div>
     </section>

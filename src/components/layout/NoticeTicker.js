@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import Marquee from "react-fast-marquee";
 import { apiFetch } from "@/utils/api";
+import { usePublicSettings } from "@/hooks/usePublicSettings";
 
 const TICKER_STALE_TIME = 5 * 60 * 1000;
 
@@ -13,11 +14,17 @@ async function fetchTicker() {
 }
 
 export default function NoticeTicker() {
+  const { data: portalSettings } = usePublicSettings();
+  const tickerEnabled = portalSettings?.noticeTickerEnabled !== false;
+
   const { data: items = [], isPending } = useQuery({
     queryKey: ["notices", "ticker"],
     queryFn: fetchTicker,
     staleTime: TICKER_STALE_TIME,
+    enabled: tickerEnabled,
   });
+
+  if (!tickerEnabled) return null;
 
   return (
     <div className="site-header">

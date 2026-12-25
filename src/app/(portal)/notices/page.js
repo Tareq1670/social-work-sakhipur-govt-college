@@ -4,6 +4,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { Pagination } from "@heroui/react";
+import Reveal from "@/components/home/Reveal";
 import {
   FaArchive,
   FaArrowRight,
@@ -253,7 +254,7 @@ function NoticesContent() {
     : [];
 
   return (
-    <div className="notices-page page-width">
+    <Reveal className="notices-page page-width" y={14}>
       {pinned && (
         <section className="ntc-urgent" aria-labelledby="ntc-urgent-title">
           <div className="ntc-urgent-main">
@@ -723,7 +724,7 @@ function NoticesContent() {
           <FaRegFileAlt aria-hidden="true" /> সব নোটিশ দেখুন
         </button>
       </section>
-    </div>
+    </Reveal>
   );
 }
 

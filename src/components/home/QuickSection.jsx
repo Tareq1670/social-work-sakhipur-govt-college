@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Icon from "@/components/Icon";
+import Reveal from "./Reveal";
 
 const quickLinks = [
   { icon: "document", href: "/assignments", label: "অ্যাসাইনমেন্ট", detail: "সকল বর্ষের কাজ ও নির্দেশনা" },
@@ -14,17 +15,19 @@ export default function QuickSection() {
   return (
     <section id="routine" className="quick-section">
       <div id="quick-access" className="page-width quick-grid">
-        {quickLinks.map((item) => (
-          <Link className="quick-card" href={item.href} key={item.label}>
-            <span className="quick-icon">
-              <Icon name={item.icon} />
-            </span>
-            <span>
-              <strong>{item.label}</strong>
-              <small>{item.detail}</small>
-            </span>
-            <Icon name="arrow" className="card-arrow" />
-          </Link>
+        {quickLinks.map((item, index) => (
+          <Reveal key={item.label} delay={index * 0.08} y={22}>
+            <Link className="quick-card" href={item.href}>
+              <span className="quick-icon">
+                <Icon name={item.icon} />
+              </span>
+              <span>
+                <strong>{item.label}</strong>
+                <small>{item.detail}</small>
+              </span>
+              <Icon name="arrow" className="card-arrow" />
+            </Link>
+          </Reveal>
         ))}
       </div>
     </section>

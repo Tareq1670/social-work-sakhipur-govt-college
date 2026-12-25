@@ -15,6 +15,7 @@ import { getTimeAgo } from "@/utils/timeAgo";
 import { optimizedImageUrl } from "@/utils/image";
 import AppSelect from "@/components/shared/AppSelect";
 import ConfirmDialog from "@/components/shared/ConfirmDialog";
+import { Skeleton } from "@heroui/react";
 import { useUrlListState } from "@/hooks/useUrlListState";
 
 const LIMIT = 10;
@@ -63,9 +64,16 @@ export default function CommentSection(props) {
   return (
     <Suspense
       fallback={
-        <div className="comment-list">
+        <div className="comment-list" aria-hidden="true">
           {[0, 1, 2].map((key) => (
-            <div key={key} className="comment-item is-skeleton" />
+            <div key={key} className="comment-item">
+              <Skeleton className="h-10 w-10 shrink-0 rounded-full" />
+              <div className="comment-main" style={{ width: "100%" }}>
+                <Skeleton className="h-3 w-32 rounded" />
+                <Skeleton className="mt-2 h-3 w-full rounded" />
+                <Skeleton className="mt-2 h-3 w-4/5 rounded" />
+              </div>
+            </div>
           ))}
         </div>
       }
@@ -259,9 +267,16 @@ function CommentSectionContent({ blogId }) {
       )}
 
       {isPending ? (
-        <div className="comment-list">
+        <div className="comment-list" aria-hidden="true">
           {[0, 1, 2].map((key) => (
-            <div key={key} className="comment-item is-skeleton" />
+            <div key={key} className="comment-item">
+              <Skeleton className="h-10 w-10 shrink-0 rounded-full" />
+              <div className="comment-main" style={{ width: "100%" }}>
+                <Skeleton className="h-3 w-32 rounded" />
+                <Skeleton className="mt-2 h-3 w-full rounded" />
+                <Skeleton className="mt-2 h-3 w-4/5 rounded" />
+              </div>
+            </div>
           ))}
         </div>
       ) : isError ? (

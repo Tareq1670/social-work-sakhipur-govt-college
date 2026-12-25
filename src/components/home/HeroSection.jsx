@@ -9,6 +9,7 @@ import "swiper/css";
 import "swiper/css/effect-fade";
 import Icon from "@/components/Icon";
 import { heroSlides as fallbackSlides } from "@/data/home";
+import { Skeleton } from "@heroui/react";
 import { apiFetch } from "@/utils/api";
 
 const DEFAULT_CTA = {
@@ -40,87 +41,27 @@ function HeroSkeleton() {
   return (
     <section id="home" className="hero" aria-hidden="true">
       <div className="hero-slide" style={{ position: "absolute", inset: 0 }}>
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background:
-              "linear-gradient(110deg, #0f3d2e 8%, #1a5c45 18%, #0f3d2e 33%)",
-            backgroundSize: "200% 100%",
-            animation: "hero-skeleton-shimmer 1.6s linear infinite",
-          }}
+        <Skeleton
+          animationType="shimmer"
+          className="absolute inset-0 rounded-none"
+          style={{ backgroundColor: "rgba(15, 61, 46, 0.92)" }}
         />
         <div className="hero-overlay" />
         <div className="hero-pattern" />
         <div className="page-width hero-content">
           <div className="hero-copy" style={{ width: "min(680px, 100%)" }}>
-            <div
-              style={{
-                width: 180,
-                height: 14,
-                borderRadius: 999,
-                background: "rgba(255,255,255,0.16)",
-                marginBottom: 24,
-              }}
-            />
-            <div
-              style={{
-                width: "88%",
-                height: 52,
-                borderRadius: 10,
-                background: "rgba(255,255,255,0.18)",
-                marginBottom: 14,
-              }}
-            />
-            <div
-              style={{
-                width: "72%",
-                height: 52,
-                borderRadius: 10,
-                background: "rgba(255,255,255,0.14)",
-                marginBottom: 24,
-              }}
-            />
-            <div
-              style={{
-                width: "100%",
-                height: 14,
-                borderRadius: 8,
-                background: "rgba(255,255,255,0.12)",
-                marginBottom: 10,
-              }}
-            />
-            <div
-              style={{
-                width: "78%",
-                height: 14,
-                borderRadius: 8,
-                background: "rgba(255,255,255,0.1)",
-                marginBottom: 32,
-              }}
-            />
-            <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <div
-                style={{
-                  width: 180,
-                  height: 48,
-                  borderRadius: 999,
-                  background: "rgba(255,255,255,0.18)",
-                }}
-              />
-              <div
-                style={{
-                  width: 150,
-                  height: 48,
-                  borderRadius: 999,
-                  background: "rgba(255,255,255,0.1)",
-                }}
-              />
+            <Skeleton className="mb-6 h-3.5 w-[180px] rounded-full bg-white/15" />
+            <Skeleton className="mb-3 h-[52px] w-[88%] rounded-[10px] bg-white/15" />
+            <Skeleton className="mb-6 h-[52px] w-[72%] rounded-[10px] bg-white/10" />
+            <Skeleton className="mb-2.5 h-3.5 w-full rounded-lg bg-white/10" />
+            <Skeleton className="mb-8 h-3.5 w-[78%] rounded-lg bg-white/10" />
+            <div className="flex flex-wrap gap-3">
+              <Skeleton className="h-12 w-[180px] rounded-full bg-white/15" />
+              <Skeleton className="h-12 w-[150px] rounded-full bg-white/10" />
             </div>
           </div>
         </div>
       </div>
-      <style>{`@keyframes hero-skeleton-shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}`}</style>
     </section>
   );
 }

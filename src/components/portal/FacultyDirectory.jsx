@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { useQuery } from "@tanstack/react-query";
+import { Skeleton } from "@heroui/react";
 import { FaGraduationCap } from "react-icons/fa";
 import EmptyState from "@/components/shared/EmptyState";
 import { apiFetch } from "@/utils/api";
@@ -108,11 +109,11 @@ function FacultyCard({ member }) {
 function FacultyCardSkeleton() {
   return (
     <div className="faculty-card faculty-card-skeleton" aria-hidden="true">
-      <span className="faculty-skeleton-avatar" />
-      <span className="faculty-skeleton-line is-title" />
-      <span className="faculty-skeleton-line is-subject" />
-      <span className="faculty-skeleton-line is-quals" />
-      <span className="faculty-skeleton-line is-badge" />
+      <Skeleton className="faculty-skeleton-avatar rounded-full" />
+      <Skeleton className="faculty-skeleton-line is-title" />
+      <Skeleton className="faculty-skeleton-line is-subject" />
+      <Skeleton className="faculty-skeleton-line is-quals" />
+      <Skeleton className="faculty-skeleton-line is-badge" />
     </div>
   );
 }

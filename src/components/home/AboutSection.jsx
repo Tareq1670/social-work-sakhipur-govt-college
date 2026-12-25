@@ -2,13 +2,14 @@
 
 import Image from "next/image";
 import Icon from "@/components/Icon";
+import Reveal from "@/components/home/Reveal";
 import SectionHeading from "@/components/home/SectionHeading";
 
 export default function AboutSection() {
   return (
     <section className="section about-section" id="about">
       <div className="page-width about-grid">
-        <div className="about-visual">
+        <Reveal className="about-visual" y={24}>
           <Image
             src="https://images.unsplash.com/photo-1549630552-4cfaf858cb03?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=1000"
             alt="সবুজ মাঠে শিক্ষার্থীদের ক্যাম্পাস কার্যক্রম"
@@ -20,8 +21,8 @@ export default function AboutSection() {
           />
           <div className="about-badge"><strong>১৯৯৮</strong><span>থেকে পথচলা</span></div>
           <div className="leaf-shape" aria-hidden="true" />
-        </div>
-        <div className="about-copy">
+        </Reveal>
+        <Reveal className="about-copy" delay={0.12} y={24}>
           <SectionHeading eyebrow="আমাদের পরিচয়" title="শিক্ষা থেকে সমাজসেবা—একটি মানবিক যাত্রা" />
           <p>
             সমাজকর্ম বিভাগ শিক্ষার্থীদের পেশাগত জ্ঞানের পাশাপাশি সহমর্মিতা, নেতৃত্ব ও
@@ -34,7 +35,7 @@ export default function AboutSection() {
             <div><span>০৩</span><p><strong>সমৃদ্ধ পাঠাগার</strong>শিক্ষা ও গবেষণার আধুনিক রিসোর্স</p></div>
           </div>
           <a className="text-link" href="department-info">বিস্তারিত জানুন <Icon name="arrow" /></a>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

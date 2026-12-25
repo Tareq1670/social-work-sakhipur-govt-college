@@ -17,6 +17,7 @@
 // components, so an editor always sees the real thing.
 import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
+import Reveal from "@/components/home/Reveal";
 import LoadingSkeleton from "@/components/shared/LoadingSkeleton";
 import { apiFetch } from "@/utils/api";
 import { bn } from "@/utils/digits";
@@ -54,10 +55,12 @@ async function fetchPublicStats() {
 
 // Every section is wrapped in this band so backgrounds alternate exactly the
 // way the landing page alternates them. `id` is the deep-link target.
-function Band({ id, tone = "cream", className = "", children }) {
+function Band({ id, tone = "cream", className = "", children, reveal = true }) {
   return (
     <section id={id} className={`dept-band dept-band-${tone} ${className}`.trim()}>
-      <div className="dept-band-inner">{children}</div>
+      <div className="dept-band-inner">
+        {reveal ? <Reveal y={24}>{children}</Reveal> : children}
+      </div>
     </section>
   );
 }

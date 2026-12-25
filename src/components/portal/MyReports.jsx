@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { apiFetchAuthed } from "@/utils/api";
 import { ROLE_LABELS_BN } from "@/utils/constants";
 import { bn } from "@/utils/digits";
+import { Skeleton } from "@heroui/react";
 
 function formatDate(iso) {
   const date = new Date(iso);
@@ -45,8 +46,22 @@ export default function MyReports() {
     <div className="info-section">
       <h3>সক্রিয় রিপোর্ট</h3>
       {isPending ? (
-        <p className="dash-muted-note">লোড হচ্ছে…</p>
-      ) : (
+        <div className="space-y-3" aria-hidden="true">
+          {[0, 1].map((i) => (
+            <div key={i} className="report-card">
+              <div className="report-card-top">
+                <Skeleton className="h-5 w-24 rounded-full" />
+                <Skeleton className="h-3 w-28 rounded" />
+              </div>
+              <Skeleton className="h-4 w-full rounded" />
+              <Skeleton className="mt-2 h-4 w-5/6 rounded" />
+              <div className="report-card-foot mt-3">
+                <Skeleton className="h-3 w-36 rounded" />
+                <Skeleton className="h-3 w-44 rounded" />
+              </div>
+            </div>
+          ))}
+        </div>) : (
         reports.map((report) => {
           return (
             <div key={report._id} className="report-card">

@@ -1,5 +1,5 @@
-import SettingsPanel from "@/components/dashboard/SettingsPanel";
+import AdminSettingsPanel from "@/components/dashboard/AdminSettingsPanel";
 
 export default function AdminSettingsPage() {
-  return <SettingsPanel role="admin" />;
+  return <AdminSettingsPanel />;
 }

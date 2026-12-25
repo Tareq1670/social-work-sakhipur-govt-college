@@ -5,6 +5,8 @@ import "@/components/home/site-header.css";
 import SiteHeader from "@/components/home/SiteHeader";
 import QueryProvider from "@/components/providers/QueryProvider";
 import ToastProvider from "@/components/providers/ToastProvider";
+import MaintenanceGate from "@/components/shared/MaintenanceGate";
+import MotionProvider from "@/components/providers/MotionProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,13 +29,16 @@ export default function RootLayout({ children }) {
     <html
       lang="bn"
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <QueryProvider>
-          <SiteHeader />
-          {children}
-          <ToastProvider />
+          <MotionProvider>
+            <SiteHeader />
+            <MaintenanceGate>{children}</MaintenanceGate>
+            <ToastProvider />
+          </MotionProvider>
         </QueryProvider>
       </body>
     </html>

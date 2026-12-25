@@ -10,6 +10,7 @@ import { apiFetch } from "@/utils/api";
 import { BLOG_TYPE_LABELS } from "@/utils/constants";
 import { getTimeAgo } from "@/utils/timeAgo";
 import { optimizedImageUrl } from "@/utils/image";
+import LoadingSkeleton from "@/components/shared/LoadingSkeleton";
 
 // Author picture in the card footer. Falls back to the initial letter when the
 // author has no avatar — or when the URL 404s/expired (ImageBB links do), so a
@@ -43,7 +44,7 @@ function AuthorAvatar({ name, src }) {
 }
 
 export default function BlogsSection() {
-  const { data } = useQuery({
+  const { data, isPending } = useQuery({
     queryKey: ["home-blogs"],
     queryFn: async () => {
       const res = await apiFetch("/api/blogs?page=1&limit=3");
@@ -66,7 +67,10 @@ export default function BlogsSection() {
           </Link>
         </Reveal>
         <div className="blog-grid">
-          {blogs.map((blog, index) => (
+          {isPending ? (
+            <LoadingSkeleton variant="home-blog" count={3} />
+          ) : (
+            blogs.map((blog, index) => (
             <Reveal as="article" className="blog-card" key={blog._id} delay={index * 0.09}>
               <div className="blog-image">
                 {blog.images?.[0] && (
@@ -96,7 +100,8 @@ export default function BlogsSection() {
                 </div>
               </div>
             </Reveal>
-          ))}
+            ))
+          )}
         </div>
       </div>
     </section>

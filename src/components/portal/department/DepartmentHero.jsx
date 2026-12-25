@@ -7,6 +7,7 @@
 // the cover image — all of them editable from the dashboard).
 import { FaUniversity } from "react-icons/fa";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { Photo } from "@/components/portal/DepartmentSection";
 
 export default function DepartmentHero({ info, id = "top" }) {
@@ -28,7 +29,12 @@ export default function DepartmentHero({ info, id = "top" }) {
       </div>
 
       <div className="dept-hero-content">
-        <div className="dept-hero-copy">
+        <motion.div
+          className="dept-hero-copy"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        >
           <span className="dept-hero-kicker">
             {info?.collegeAlias || "সখিপুর সরকারি কলেজ"}
           </span>
@@ -55,9 +61,15 @@ export default function DepartmentHero({ info, id = "top" }) {
               </div>
             )}
           </dl>
-        </div>
+        </motion.div>
 
-        <aside className="dept-hero-seal" aria-hidden="true">
+        <motion.aside
+          className="dept-hero-seal"
+          aria-hidden="true"
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+        >
           <span className="dept-hero-seal-mark">
             <Image
               src="/Images/Logo-Social.jpg"
@@ -69,7 +81,7 @@ export default function DepartmentHero({ info, id = "top" }) {
           </span>
           <strong>সমাজকর্ম</strong>
           <small>বিভাগ পরিচিতি</small>
-        </aside>
+        </motion.aside>
       </div>
     </header>
   );

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { FaBars } from "react-icons/fa";
+import { MotionConfig, motion } from "framer-motion";
 import { authClient } from "@/lib/auth-client";
 import DashboardSidebar from "@/components/layout/DashboardSidebar";
 import ConfirmDialog from "@/components/shared/ConfirmDialog";
@@ -14,6 +15,7 @@ const ALLOWED_MODERATOR_LANDING_ROUTES = new Set([
   "/dashboard/moderator",
   "/dashboard/moderator/approvals",
   "/dashboard/moderator/reports",
+  "/dashboard/moderator/notices",
 ]);
 
 function getModeratorLandingRoute() {
@@ -130,6 +132,7 @@ export default function DashboardLayout({ children }) {
   const initial = (user?.name ?? "?").trim().charAt(0) || "?";
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="dash-shell">
       <DashboardSidebar
         user={user}
@@ -161,14 +164,23 @@ export default function DashboardLayout({ children }) {
               )}
             </span>
             <span className="dash-user-info">
-              <b>{user.name}</b>
+              <b title={user.name}>{user.name}</b>
               <small className="dash-role">{ROLE_LABELS[role]}</small>
             </span>
           </div>
         </header>
 
-        <main className="dash-content">{children}</main>
+        <motion.main
+          key={pathname}
+          className="dash-content"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {children}
+        </motion.main>
       </div>
     </div>
+    </MotionConfig>
   );
 }

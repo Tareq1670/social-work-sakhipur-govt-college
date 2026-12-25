@@ -10,6 +10,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { Skeleton } from "@heroui/react";
 import {
   FaQuoteLeft,
   FaMapMarkerAlt,
@@ -701,7 +702,17 @@ export function NoticeBoard({ title, note }) {
       {note && <p className="dept-prose dept-notice-note">{note}</p>}
 
       {isPending ? (
-        <p className="dept-prose dept-muted">নোটিশ লোড হচ্ছে…</p>
+        <div className="space-y-3 py-2" aria-hidden="true">
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="flex items-start gap-3">
+              <Skeleton className="mt-1 h-4 w-4 shrink-0 rounded" />
+              <div className="flex-1 space-y-2">
+                <Skeleton className="h-4 w-full rounded" />
+                <Skeleton className="h-3 w-2/5 rounded" />
+              </div>
+            </div>
+          ))}
+        </div>
       ) : isError ? (
         <p className="dept-prose dept-muted">নোটিশ তালিকা এখন দেখানো যাচ্ছে না।</p>
       ) : notices.length === 0 ? (

@@ -4,6 +4,7 @@ import { Suspense, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
+import { motion } from "framer-motion";
 import {
   FaCheck,
   FaEnvelope,
@@ -35,14 +36,17 @@ function RegisteredNotice({ visible }) {
   const params = useSearchParams();
   const registered = params.get("registered") === "1";
   const pendingApproval = params.get("pending") === "1";
-  if (!visible || !registered) return null;
+  const reset = params.get("reset") === "1";
+  if (!visible || (!registered && !reset)) return null;
 
   return (
     <div className="auth-success" role="status">
       <FaCheck />{" "}
-      {pendingApproval
-        ? "রেজিস্ট্রেশন সম্পন্ন হয়েছে। বিভাগীয় কর্তৃপক্ষের অনুমোদনের পর আপনি লগইন করতে পারবেন।"
-        : "রেজিস্ট্রেশন সম্পন্ন হয়েছে। এখন লগইন করুন।"}
+      {reset
+        ? "পাসওয়ার্ড রিসেট সম্পন্ন হয়েছে। নতুন পাসওয়ার্ড দিয়ে লগইন করুন।"
+        : pendingApproval
+          ? "রেজিস্ট্রেশন সম্পন্ন হয়েছে। বিভাগীয় কর্তৃপক্ষের অনুমোদনের পর আপনি লগইন করতে পারবেন।"
+          : "রেজিস্ট্রেশন সম্পন্ন হয়েছে। এখন লগইন করুন।"}
     </div>
   );
 }
@@ -164,7 +168,7 @@ export default function AuthPage({ mode = "login" }) {
 
       const payload = {
         name: formData.name,
-        email: formData.email,
+        email: formData.email.trim().toLowerCase(),
         password: formData.password,
         phone: formData.phone.trim(),
         avatar: avatar || undefined,
@@ -201,14 +205,25 @@ export default function AuthPage({ mode = "login" }) {
     }
 
     setLoading(true);
-    const { data, error: err } = await authClient.signIn.email({
-      email: formData.email,
-      password: formData.password,
-    });
-    setLoading(false);
-    if (err) {
-      setError(err.message || "ভুল ইমেইল বা পাসওয়ার্ড।");
+    let data;
+    try {
+      const result = await authClient.signIn.email({
+        email: formData.email.trim().toLowerCase(),
+        password: formData.password,
+      });
+      if (result.error) {
+        const status = result.error.status ?? result.error.statusCode;
+        setError(status === 429
+          ? "অনেকবার চেষ্টা হয়েছে। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।"
+          : result.error.message || "ইমেইল বা পাসওয়ার্ড সঠিক নয়।");
+        return;
+      }
+      data = result.data;
+    } catch {
+      setError("লগইন সার্ভারে যোগাযোগ করা যাচ্ছে না। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।");
       return;
+    } finally {
+      setLoading(false);
     }
 
     const user =
@@ -253,7 +268,12 @@ export default function AuthPage({ mode = "login" }) {
           <b>সখিপুর সরকারি কলেজ</b>
         </Link>
 
-        <div className="auth-hero">
+        <motion.div
+          className="auth-hero"
+          initial={{ opacity: 0, x: -18 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        >
           <h2>
             সমাজকর্ম বিভাগের
             <br />
@@ -266,22 +286,32 @@ export default function AuthPage({ mode = "login" }) {
             জন্য সব তথ্য এক প্ল্যাটফর্মে।
           </p>
           <ul className="auth-points">
-            {points.map((p) => (
-              <li key={p}>
+            {points.map((p, i) => (
+              <motion.li
+                key={p}
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.45, delay: 0.15 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <span className="tick">
                   <FaCheck />
                 </span>
                 {p}
-              </li>
+              </motion.li>
             ))}
           </ul>
-        </div>
+        </motion.div>
 
         <p className="auth-foot">© ২০২৬ — জ্ঞান, দক্ষতা ও মানবিক মূল্যবোধ</p>
       </aside>
 
       <section className="auth-right">
-        <div className={`auth-box${isRegister ? " wide" : ""}`}>
+        <motion.div
+          className={`auth-box${isRegister ? " wide" : ""}`}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        >
           <div className="auth-box-head">
             <h3>{isRegister ? "রেজিস্ট্রেশন" : "লগ ইন"}</h3>
             <p>
@@ -457,9 +487,13 @@ export default function AuthPage({ mode = "login" }) {
                   {showPassword ? <FaEyeSlash /> : <FaEye />}
                 </button>
               </div>
-              {isRegister && (
+              {isRegister ? (
                 <p className="hint" id="auth-password-hint">
                   বড় হাতের অক্ষর (A-Z) এবং একটি সংখ্যা (0-9) থাকা আবশ্যক।
+                </p>
+              ) : (
+                <p className="auth-forgot-link">
+                  <Link href="/auth/forgot-password">পাসওয়ার্ড রিসেট করুন</Link>
                 </p>
               )}
             </div>
@@ -591,7 +625,7 @@ export default function AuthPage({ mode = "login" }) {
               </>
             )}
           </p>
-        </div>
+        </motion.div>
       </section>
     </div>
   );

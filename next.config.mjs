@@ -37,6 +37,24 @@ const nextConfig = {
   // its own origin. Cross-origin calls to the API port get rewritten by
   // browser proxy/VPN extensions (e.g. VeePN), which corrupts the JSON body;
   // same-origin requests are forwarded here, server-side, and left untouched.
+  async redirects() {
+    return [
+      // The canonical auth screens live under /auth/*. These short aliases
+      // keep links/emails/bookmarks that use the bare paths working; query
+      // strings (including the verified reset token) pass through unchanged.
+      { source: "/login", destination: "/auth/login", permanent: false },
+      {
+        source: "/forgot-password",
+        destination: "/auth/forgot-password",
+        permanent: false,
+      },
+      {
+        source: "/reset-password",
+        destination: "/auth/reset-password",
+        permanent: false,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {
