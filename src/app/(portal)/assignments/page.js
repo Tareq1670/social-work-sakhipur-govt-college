@@ -83,12 +83,7 @@ function AssignmentsContent() {
   const totalPages = data?.pagination?.totalPages ?? 1;
 
   return (
-    <>
-      <PageHero eyebrow="একাডেমিক কার্যক্রম" title="অ্যাসাইনমেন্ট">
-        <p>বর্ষভিত্তিক চলমান ও সম্পন্ন অ্যাসাইনমেন্টসমূহ।</p>
-      </PageHero>
-
-      <section
+    <section
         className="portal-section page-width assignments-page"
         aria-labelledby="assignments-heading"
       >
@@ -247,10 +242,19 @@ function AssignmentsContent() {
             </Pagination.Root>
           </nav>
         )}
-      </section>
-    </>
+    </section>
   );
 }
 
-
-export default function AssignmentsPage(){ return (<Suspense fallback={<div className="page-width"><LoadingSkeleton variant="table" /></div>}><AssignmentsContent /></Suspense>); }
+export default function AssignmentsPage() {
+  return (
+    <>
+      <PageHero eyebrow="একাডেমিক কার্যক্রম" title="অ্যাসাইনমেন্ট">
+        <p>বর্ষভিত্তিক চলমান ও সম্পন্ন অ্যাসাইনমেন্টসমূহ।</p>
+      </PageHero>
+      <Suspense fallback={<div className="page-width"><LoadingSkeleton variant="table" /></div>}>
+        <AssignmentsContent />
+      </Suspense>
+    </>
+  );
+}

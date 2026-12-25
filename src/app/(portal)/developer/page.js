@@ -18,7 +18,7 @@ export default function DeveloperPage() {
 
       <div className="dev-card" style={{ marginBottom: "26px" }}>
         <div className="dev-avatar">SW</div>
-        <h3>{developer.name}</h3>
+        <h2>{developer.name}</h2>
         <span className="dev-role">{developer.role}</span>
         <p>{developer.bio}</p>
 
@@ -41,7 +41,7 @@ export default function DeveloperPage() {
 
       <div className="portal-section">
         <div className="portal-section-head">
-          <div className="portal-section-title">প্রযুক্তি স্ট্যাক</div>
+          <h2 className="portal-section-title">প্রযুক্তি স্ট্যাক</h2>
         </div>
         <div className="stack-grid">
           {developer.stack.map((item) => (

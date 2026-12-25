@@ -10,7 +10,7 @@ export const heroSlides = [
   },
   {
     image: "https://images.unsplash.com/photo-1549630552-4cfaf858cb03?auto=format&fit=crop&w=1800&q=85",
-    alt: "",
+    alt: "সখিপুর সরকারি কলেজের সবুজ ক্যাম্পাসে শিক্ষার্থীদের পাঠ ও কার্যক্রম",
     eyebrow: "শিক্ষা • সেবা • মানবিকতা",
     title: "সমাজকে জানুন,",
     titleEm: "মানুষের পাশে দাঁড়ান",
@@ -19,7 +19,7 @@ export const heroSlides = [
   },
   {
     image: "https://images.unsplash.com/photo-1768592959322-659216ae87ea?auto=format&fit=crop&w=1800&q=85",
-    alt: "",
+    alt: "সখিপুর সরকারি কলেজের সমাজকর্ম বিভাগের শিক্ষার্থীদের শ্রেণিকক্ষ ও ক্যাম্পাস পরিবেশ",
     eyebrow: "একসাথে শেখা, একসাথে এগিয়ে চলা",
     title: "জ্ঞান ও মানবিকতার",
     titleEm: "উজ্জ্বল প্রাঙ্গণ",
@@ -28,7 +28,7 @@ export const heroSlides = [
   },
   {
     image: "https://images.unsplash.com/photo-1722932620084-8f308ab8ee9a?auto=format&fit=crop&w=1800&q=85",
-    alt: "",
+    alt: "সমাজকর্ম বিভাগের শিক্ষার্থীদের মাঠকর্ম ও সমাজসেবামূলক কার্যক্রম",
     eyebrow: "সমাজকর্ম বিভাগ",
     title: "আগামীর দক্ষ সমাজকর্মী",
     titleEm: "গড়ার প্রত্যয়",

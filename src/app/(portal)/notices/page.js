@@ -23,6 +23,7 @@ import {
   FaUserCircle,
 } from "react-icons/fa";
 import AppSelect from "@/components/shared/AppSelect";
+import PageHero from "@/components/portal/PageHero";
 import EmptyState from "@/components/shared/EmptyState";
 import LoadingSkeleton from "@/components/shared/LoadingSkeleton";
 import { useUrlListState } from "@/hooks/useUrlListState";
@@ -575,7 +576,7 @@ function NoticesContent() {
 
               <div className="ntc-letterhead">
                 <span>গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
-                <h3>সমাজকর্ম বিভাগ — সখিপুর সরকারি কলেজ</h3>
+                <p className="ntc-letterhead-dept">সমাজকর্ম বিভাগ — সখিপুর সরকারি কলেজ</p>
                 <p>সখিপুর, টাঙ্গাইল | জাতীয় বিশ্ববিদ্যালয় কোড: ৫৩১০</p>
                 <div className="ntc-letterhead-meta">
                   <span>স্মারক নং: {noticeReference(selected)}</span>
@@ -664,9 +665,9 @@ function NoticesContent() {
 
               {related.length > 0 && (
                 <div className="ntc-related">
-                  <h4>
+                  <h3>
                     <FaArchive aria-hidden="true" /> সম্পর্কিত নোটিশ
-                  </h4>
+                  </h3>
                   <div className="ntc-related-list">
                     {related.map((notice) => {
                       const parts = dateParts(notice.publishDate ?? notice.createdAt);
@@ -723,21 +724,26 @@ function NoticesContent() {
         >
           <FaRegFileAlt aria-hidden="true" /> সব নোটিশ দেখুন
         </button>
-      </section>
+    </section>
     </Reveal>
   );
 }
 
 export default function NoticesPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="page-width">
-          <LoadingSkeleton variant="table" />
-        </div>
-      }
-    >
-      <NoticesContent />
-    </Suspense>
+    <>
+      <PageHero eyebrow="বিভাগীয় তথ্য" title="নোটিশ বোর্ড">
+        <p>সমাজকর্ম বিভাগ, সখিপুর সরকারি কলেজের সর্বশেষ বিজ্ঞপ্তি ও একাডেমিক আপডেট।</p>
+      </PageHero>
+      <Suspense
+        fallback={
+          <div className="page-width">
+            <LoadingSkeleton variant="table" />
+          </div>
+        }
+      >
+        <NoticesContent />
+      </Suspense>
+    </>
   );
 }

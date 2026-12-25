@@ -91,14 +91,14 @@
 .site-shell .hero-content { position: relative; z-index: 2; padding-block: 88px; display: flex; align-items: flex-end; justify-content: space-between; gap: 50px; }
 .site-shell .hero-copy { max-width: 720px; }
 .site-shell .hero-slide.swiper-slide-active .hero-kicker { animation: hero-fade-up .75s ease both; }
-.site-shell .hero-slide.swiper-slide-active .hero h1 { animation: hero-fade-up .75s .12s ease both; }
+.site-shell .hero-slide.swiper-slide-active .hero .hero-title { animation: hero-fade-up .75s .12s ease both; }
 .site-shell .hero-slide.swiper-slide-active .hero-copy > p { animation: hero-fade-up .75s .24s ease both; }
 .site-shell .hero-slide.swiper-slide-active .hero-actions { animation: hero-fade-up .75s .36s ease both; }
 .site-shell .hero-slide.swiper-slide-active .hero-note { animation: hero-fade-up .8s .5s ease both; }
 .site-shell .hero-kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; color: #c4ebd5; font-weight: 600; font-size: 15px; letter-spacing: .5px; }
 .site-shell .hero-kicker::before { content: ""; width: 38px; height: 2px; flex: 0 0 auto; background: var(--gold); }
-.site-shell .hero h1 { margin: 0; font-size: clamp(42px, 5.2vw, 68px); line-height: 1.12; letter-spacing: -1.5px; font-weight: 700; color: #fff; }
-.site-shell .hero h1 em { font-style: normal; color: #bfe7ce; }
+.site-shell .hero .hero-title { margin: 0; font-size: clamp(42px, 5.2vw, 68px); line-height: 1.12; letter-spacing: -1.5px; font-weight: 700; color: #fff; }
+.site-shell .hero .hero-title em { font-style: normal; color: #bfe7ce; }
 .site-shell .hero-copy > p { margin: 24px 0 0; max-width: 650px; color: #e1eee7; font-size: 18px; line-height: 1.75; }
 .site-shell .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 34px; }
 .site-shell .hero-note { max-width: 245px; flex: 0 0 auto; padding: 24px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 8px; background: rgba(3, 44, 30, .67); backdrop-filter: blur(10px); }
@@ -332,7 +332,7 @@
 @media (max-width: 780px) {
   .site-shell .hero { height: 570px; }
   .site-shell .hero-content { padding-block: 60px 85px; }
-  .site-shell .hero h1 { font-size: clamp(37px, 10vw, 50px); letter-spacing: -.8px; }
+  .site-shell .hero .hero-title { font-size: clamp(37px, 10vw, 50px); letter-spacing: -.8px; }
   .site-shell .hero-copy > p { font-size: 16px; }
   .site-shell .quick-section { margin-top: -34px; }
   .site-shell .quick-card { padding: 17px; }
@@ -393,7 +393,7 @@
 
 @media (max-width: 430px) {
   .site-shell .hero { height: 540px; }
-  .site-shell .hero h1 { font-size: 33px; }
+  .site-shell .hero .hero-title { font-size: 33px; }
   .site-shell .hero-actions { flex-direction: column; align-items: stretch; }
   .site-shell .hero-actions a { justify-content: center; }
   .site-shell .footer-grid { grid-template-columns: 1fr; }

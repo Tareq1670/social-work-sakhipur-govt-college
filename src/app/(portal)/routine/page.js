@@ -42,15 +42,20 @@ async function fetchRoutines({ queryKey }) {
 // URL-synced filter state requires a Suspense boundary (see hooks/useUrlListState.js).
 export default function RoutinePage() {
   return (
-    <Suspense
-      fallback={
-        <div className="page-width">
-          <LoadingSkeleton variant="table" />
-        </div>
-      }
-    >
-      <RoutineContent />
-    </Suspense>
+    <>
+      <PageHero eyebrow="সময়সূচি" title="ক্লাস রুটিন">
+        <p>নিয়মিত শ্রেণি কার্যক্রমের সাপ্তাহিক সময়সূচি।</p>
+      </PageHero>
+      <Suspense
+        fallback={
+          <div className="page-width">
+            <LoadingSkeleton variant="table" />
+          </div>
+        }
+      >
+        <RoutineContent />
+      </Suspense>
+    </>
   );
 }
 
@@ -113,12 +118,7 @@ function RoutineContent() {
   const rows = order.map((key) => bySlot.get(key));
 
   return (
-    <>
-      <PageHero eyebrow="সময়সূচি" title="ক্লাস রুটিন">
-        <p>নিয়মিত শ্রেণি কার্যক্রমের সাপ্তাহিক সময়সূচি।</p>
-      </PageHero>
-
-      <section className="portal-section page-width">
+    <section className="portal-section page-width">
         <div className="routine-heading">
           <div className="filter-pills">
             {YEARS.map((value) => (
@@ -216,7 +216,6 @@ function RoutineContent() {
             এই বর্ষের রুটিন এখনো প্রকাশ করা হয়নি।
           </div>
         )}
-      </section>
-    </>
+    </section>
   );
 }

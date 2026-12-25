@@ -45,7 +45,7 @@ export default function NoticeDocument({ notice }) {
 
       <header className="ndc-letterhead">
         <span className="ndc-government">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
-        <h2 className="ndc-department">সমাজকর্ম বিভাগ — সখিপুর সরকারি কলেজ</h2>
+        <p className="ndc-department">সমাজকর্ম বিভাগ — সখিপুর সরকারি কলেজ</p>
         <p className="ndc-college">
           সখিপুর, টাঙ্গাইল | জাতীয় বিশ্ববিদ্যালয় কোড: ৫৩১০
         </p>

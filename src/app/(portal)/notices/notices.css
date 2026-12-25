@@ -578,7 +578,8 @@
   display: block;
 }
 
-.ntc-letterhead h3 {
+.ntc-letterhead h3,
+.ntc-letterhead .ntc-letterhead-dept {
   color: var(--ntc-primary);
   margin: 4px 0 2px;
   font-size: 14.5px;
@@ -799,7 +800,8 @@
   padding: 0 16px 14px;
 }
 
-.ntc-related h4 {
+.ntc-related h4,
+.ntc-related h3 {
   letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--ntc-muted);

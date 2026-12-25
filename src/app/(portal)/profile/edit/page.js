@@ -2,7 +2,7 @@ import Link from "next/link";
 import ProfileEdit from "@/components/profile/ProfileEdit";
 
 export const metadata = {
-  title: "প্রোফাইল সম্পাদনা — সখিপুর সরকারি কলেজ সমাজকর্ম বিভাগ",
+  title: "প্রোফাইল সম্পাদনা",
 };
 
 export default function ProfileEditPage() {

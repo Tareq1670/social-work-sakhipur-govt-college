@@ -39,8 +39,13 @@ function CtaLink({ href, className, children }) {
 
 function HeroSkeleton() {
   return (
-    <section id="home" className="hero" aria-hidden="true">
-      <div className="hero-slide" style={{ position: "absolute", inset: 0 }}>
+    <section id="home" className="hero">
+      {/* The hero slides are client-fetched; give crawlers and pre-hydration
+          visitors the page's single semantic <h1> while the query resolves. */}
+      <h1 className="visually-hidden">
+        সমাজকর্ম বিভাগ, সখীপুর সরকারি কলেজ — Social Work Department, Sakhipur Govt. College
+      </h1>
+      <div className="hero-slide" style={{ position: "absolute", inset: 0 }} aria-hidden="true">
         <Skeleton
           animationType="shimmer"
           className="absolute inset-0 rounded-none"
@@ -118,6 +123,9 @@ export default function HeroSection() {
             slide.secondaryCtaText || sharedCta.secondaryCtaText;
           const secondaryCtaHref =
             slide.secondaryCtaHref || sharedCta.secondaryCtaHref;
+          // One semantic <h1> for the page; later slides are <h2> but keep the
+          // exact same `.hero-title` styling.
+          const Heading = index === 0 ? "h1" : "h2";
 
           return (
             <SwiperSlide className="hero-slide" key={slide.id || `${slide.image}-${index}`}>
@@ -139,7 +147,7 @@ export default function HeroSection() {
                     <div className="hero-kicker">{slide.eyebrow}</div>
                   ) : null}
                   {(slide.title || slide.titleEm) && (
-                    <h1>
+                    <Heading className="hero-title">
                       {slide.title}
                       {slide.titleEm ? (
                         <>
@@ -147,7 +155,7 @@ export default function HeroSection() {
                           <em>{slide.titleEm}</em>
                         </>
                       ) : null}
-                    </h1>
+                    </Heading>
                   )}
                   {slide.text ? <p>{slide.text}</p> : null}
                   <div className="hero-actions">

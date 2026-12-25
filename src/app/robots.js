@@ -1,3 +1,5 @@
+import { SITE_URL } from "@/lib/seo";
+
 export default function robots() {
   return {
     rules: {
@@ -17,6 +19,6 @@ export default function robots() {
         "/blogs/create",
       ],
     },
-    sitemap: "https://social-work-sakhipur-govt-college-w.vercel.app/sitemap.xml",
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

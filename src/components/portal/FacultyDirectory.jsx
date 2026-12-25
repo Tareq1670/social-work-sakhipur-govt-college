@@ -38,7 +38,7 @@ function FacultyAvatar({ src, name }) {
       {showImage ? (
         <Image
           src={src}
-          alt={name}
+          alt={`${name} — সমাজকর্ম বিভাগ, সখিপুর সরকারি কলেজের শিক্ষক-শিক্ষিকা`}
           width={208}
           height={208}
           sizes="112px"

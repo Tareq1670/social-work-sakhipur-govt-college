@@ -77,7 +77,7 @@ export default function BlogsSection() {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={optimizedImageUrl(blog.images[0], 640)}
-                    alt=""
+                    alt={blog.title || "সমাজকর্ম বিভাগের ব্লগের ছবি"}
                     loading="lazy"
                     decoding="async"
                   />

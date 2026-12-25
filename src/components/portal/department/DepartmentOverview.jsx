@@ -39,7 +39,7 @@ export default function DepartmentOverview({ info }) {
             <figure className="dept-intro-photo" key={`${src}-${index}`}>
               <Photo
                 src={src}
-                alt={info?.collegeName || "ক্যাম্পাস"}
+                alt={`${info?.collegeName || "সখিপুর সরকারি কলেজ"} ক্যাম্পাসের ছবি — সমাজকর্ম বিভাগ`}
                 size={828}
                 icon={FaUniversity}
               />

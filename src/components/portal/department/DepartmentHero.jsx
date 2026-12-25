@@ -18,7 +18,7 @@ export default function DepartmentHero({ info, id = "top" }) {
       <div className="dept-hero-media">
         <Photo
           src={cover}
-          alt={info?.collegeName || "ক্যাম্পাস"}
+          alt={`${info?.collegeName || "সখিপুর সরকারি কলেজ"} ক্যাম্পাস — সমাজকর্ম বিভাগ`}
           size={1920}
           className="dept-hero-img"
           icon={FaUniversity}
@@ -65,7 +65,6 @@ export default function DepartmentHero({ info, id = "top" }) {
 
         <motion.aside
           className="dept-hero-seal"
-          aria-hidden="true"
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
@@ -73,7 +72,7 @@ export default function DepartmentHero({ info, id = "top" }) {
           <span className="dept-hero-seal-mark">
             <Image
               src="/Images/Logo-Social.jpg"
-              alt=""
+              alt="সমাজকর্ম বিভাগ, সখিপুর সরকারি কলেজের প্রতীক"
               width={54}
               height={54}
               sizes="54px"

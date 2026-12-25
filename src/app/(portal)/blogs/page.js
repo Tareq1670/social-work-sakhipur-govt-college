@@ -57,12 +57,7 @@ function BlogsContent() {
   const totalPages = data?.pagination?.totalPages ?? 1;
 
   return (
-    <>
-      <PageHero eyebrow="বিভাগীয় ব্লগ" title="শেখা, ভাবনা ও অভিজ্ঞতা">
-        <p>আমাদের শিক্ষক ও শিক্ষার্থীদের লেখা জ্ঞানভিত্তিক নিবন্ধ।</p>
-      </PageHero>
-
-      <section className="portal-section page-width blogs-list">
+    <section className="portal-section page-width blogs-list">
         <div className="route-toolbar blogs-toolbar">
           <div className="route-search">
             <FaSearch />
@@ -179,9 +174,19 @@ function BlogsContent() {
             </Pagination.Root>
           </div>
         )}
-      </section>
-    </>
+    </section>
   );
 }
 
-export default function BlogsPage(){ return (<Suspense fallback={<div className="page-width"><LoadingSkeleton variant="table" /></div>}><BlogsContent /></Suspense>); }
+export default function BlogsPage() {
+  return (
+    <>
+      <PageHero eyebrow="বিভাগীয় ব্লগ" title="শেখা, ভাবনা ও অভিজ্ঞতা">
+        <p>আমাদের শিক্ষক ও শিক্ষার্থীদের লেখা জ্ঞানভিত্তিক নিবন্ধ।</p>
+      </PageHero>
+      <Suspense fallback={<div className="page-width"><LoadingSkeleton variant="table" /></div>}>
+        <BlogsContent />
+      </Suspense>
+    </>
+  );
+}

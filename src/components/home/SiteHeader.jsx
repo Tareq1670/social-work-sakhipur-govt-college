@@ -195,7 +195,7 @@ export default function SiteHeader() {
                 <span className="seal brand-seal">
                   <Image
                     src="/Images/main-logo.jpg"
-                    alt="সখিপুর সরকারি কলেজের প্রতীক"
+                    alt="সখিপুর সরকারি কলেজ ও সমাজকর্ম বিভাগের প্রতীক"
                     width={68}
                     height={68}
                     className="seal-logo-img"
@@ -223,7 +223,7 @@ export default function SiteHeader() {
           <div className={`container nav-content${isHome ? "" : " has-brand"}`}>
             {!isHome && (
               <button className="nav-brand" onClick={() => go("/")} aria-label="হোমপেজ">
-                <span className="nav-brand-badge"><Image src="/Images/Logo-Social.jpg" alt="" width={42} height={42} /></span>
+                <span className="nav-brand-badge"><Image src="/Images/Logo-Social.jpg" alt="সমাজকর্ম বিভাগ, সখিপুর সরকারি কলেজের প্রতীক" width={42} height={42} /></span>
                 <span className="nav-brand-copy">
                   <strong>সমাজকর্ম বিভাগ</strong>
                   <small>সখিপুর সরকারি কলেজ</small>
