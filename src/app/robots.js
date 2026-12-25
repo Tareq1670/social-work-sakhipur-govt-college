@@ -1,22 +1,22 @@
-import { SITE_URL } from "@/lib/siteUrl";
-
 export default function robots() {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
       disallow: [
-        "/dashboard/",
-        "/api/",
+        "/dashboard",
+        "/api",
         "/login",
         "/register",
+        "/forgot-password",
+        "/reset-password",
         "/auth/",
-        "/profile/",
+        "/profile",
         "/assignments",
         "/routine",
         "/blogs/create",
       ],
     },
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    sitemap: "https://social-work-sakhipur-govt-college-w.vercel.app/sitemap.xml",
   };
 }

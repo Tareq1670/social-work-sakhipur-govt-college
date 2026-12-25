@@ -1,4 +1,4 @@
-import { SITE_URL } from "@/lib/siteUrl";
+const baseUrl = "https://social-work-sakhipur-govt-college-w.vercel.app";
 
 const routes = [
   { path: "", changeFrequency: "daily", priority: 1 },
@@ -11,7 +11,7 @@ export default function sitemap() {
   const lastModified = new Date();
 
   return routes.map(({ path, changeFrequency, priority }) => ({
-    url: `${SITE_URL}${path}`,
+    url: `${baseUrl}${path}`,
     lastModified,
     changeFrequency,
     priority,
