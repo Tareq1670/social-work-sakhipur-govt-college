@@ -1,3 +1,4 @@
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { buildPageMetadata } from "@/lib/seo";
 import { apiFetch } from "@/utils/api";
 
@@ -40,6 +41,19 @@ export async function generateMetadata({ params }) {
   }
 }
 
-export default function NoticeDetailLayout({ children }) {
-  return children;
+export default async function NoticeDetailLayout({ children, params }) {
+  const { id } = await params;
+  const path = `/notices/${encodeURIComponent(id)}`;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "হোম", path: "/" },
+          { name: "নোটিশ বোর্ড", path: "/notices" },
+          { name: "নোটিশের বিবরণ", path },
+        ]}
+      />
+      {children}
+    </>
+  );
 }

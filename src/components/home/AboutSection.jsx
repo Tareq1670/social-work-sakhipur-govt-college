@@ -12,7 +12,7 @@ export default function AboutSection() {
         <Reveal className="about-visual" y={24}>
           <Image
             src="https://images.unsplash.com/photo-1549630552-4cfaf858cb03?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=1000"
-            alt="সখিপুর সরকারি কলেজের সমাজকর্ম বিভাগের সবুজ ক্যাম্পাসে শিক্ষার্থীদের কার্যক্রম"
+            alt="সমাজকর্ম বিভাগ, সখীপুর সরকারি কলেজ (Social Work Sakhipur Government College) — ক্যাম্পাসে শিক্ষার্থীদের কার্যক্রম"
             width={1000}
             height={520}
             sizes="(max-width: 1024px) 92vw, 530px"
@@ -25,10 +25,10 @@ export default function AboutSection() {
         <Reveal className="about-copy" delay={0.12} y={24}>
           <SectionHeading eyebrow="আমাদের পরিচয়" title="শিক্ষা থেকে সমাজসেবা—একটি মানবিক যাত্রা" />
           <p>
-            সখিপুর সরকারি কলেজ (সরকারি মুজিব কলেজ / Govt. Mujib College) সমাজকর্ম বিভাগ
-            শিক্ষার্থীদের পেশাগত জ্ঞানের পাশাপাশি সহমর্মিতা, নেতৃত্ব ও সামাজিক
-            দায়বদ্ধতায় সমৃদ্ধ করে। আমাদের পাঠদান বাস্তবমুখী, গবেষণানির্ভর এবং স্থানীয়
-            জনগোষ্ঠীর প্রযোজনের সঙ্গে যুক্ত।
+            সমাজকর্ম বিভাগ, সখীপুর সরকারি কলেজ (Social Work Sakhipur Government College;
+            সরকারি মুজিব কলেজ / Govt. Mujib College) শিক্ষার্থীদের পেশাগত জ্ঞানের পাশাপাশি
+            সহমর্মিতা, নেতৃত্ব ও সামাজিক দায়বদ্ধতায় সমৃদ্ধ করে। আমাদের পাঠদান
+            বাস্তবমুখী, গবেষণানির্ভর এবং স্থানীয় জনগোষ্ঠীর প্রযোজনের সঙ্গে যুক্ত।
           </p>
           <div className="feature-list">
             <div><span>০১</span><p><strong>অভিজ্ঞ শিক্ষক মণ্ডলী</strong>মানবিক ও গবেষণাভিত্তিক পাঠদান</p></div>

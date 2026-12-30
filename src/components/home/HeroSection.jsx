@@ -148,6 +148,11 @@ export default function HeroSection() {
                   ) : null}
                   {(slide.title || slide.titleEm) && (
                     <Heading className="hero-title">
+                      {index === 0 && (
+                        <span className="visually-hidden">
+                          Social Work Department, Sakhipur Government College — সমাজকর্ম বিভাগ, সখীপুর সরকারি কলেজ।{" "}
+                        </span>
+                      )}
                       {slide.title}
                       {slide.titleEm ? (
                         <>

@@ -1,3 +1,4 @@
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { buildPageMetadata } from "@/lib/seo";
 import { apiFetch } from "@/utils/api";
 
@@ -40,6 +41,19 @@ export async function generateMetadata({ params }) {
   }
 }
 
-export default function BlogDetailLayout({ children }) {
-  return children;
+export default async function BlogDetailLayout({ children, params }) {
+  const { id } = await params;
+  const path = `/blogs/${encodeURIComponent(id)}`;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "হোম", path: "/" },
+          { name: "ব্লগ ও প্রকাশনা", path: "/blogs" },
+          { name: "ব্লগ নিবন্ধ", path },
+        ]}
+      />
+      {children}
+    </>
+  );
 }
