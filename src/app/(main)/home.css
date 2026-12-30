@@ -282,8 +282,8 @@
 .site-shell .socials button { width: 34px; height: 34px; display: grid; place-items: center; border-radius: var(--radius-control); border: 1px solid #497066; background: transparent; color: #d3e2dc; }
 .site-shell footer h3 { color: white; font-size: 15px; margin: 4px 0 18px; }
 .site-shell .footer-links { display: grid; align-content: start; gap: 9px; }
-.site-shell .footer-links button { border: 0; padding: 0; background: none; color: #abc3b9; text-align: left; font-size: 13px; }
-.site-shell .footer-links button:hover { color: white; }
+.site-shell .footer-links button, .site-shell .footer-links a { border: 0; padding: 0; background: none; color: #abc3b9; text-align: left; font-size: 13px; text-decoration: none; cursor: pointer; }
+.site-shell .footer-links button:hover, .site-shell .footer-links a:hover { color: white; }
 .site-shell .contact-info p { display: flex; gap: 10px; font-size: 13px; line-height: 1.6; }
 .site-shell .contact-info svg { color: #78b69c; flex: 0 0 auto; margin-top: 2px; }
 .site-shell .footer-bottom { min-height: 58px; border-top: 1px solid #42665c66; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #78998b; font-size: 11px; }

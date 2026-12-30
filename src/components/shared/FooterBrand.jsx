@@ -6,7 +6,7 @@ export default function FooterBrand() {
       <span className="footer-brand-mark">
         <Image
           src="/Images/Logo-Social.jpg"
-          alt="সমাজকর্ম বিভাগ, সখিপুর সরকারি কলেজের প্রতীক"
+          alt="সমাজকর্ম বিভাগ, সখীপুর সরকারি কলেজ (Social Work Sakhipur Government College) এর প্রতীক"
           width={48}
           height={48}
           sizes="48px"
@@ -14,7 +14,7 @@ export default function FooterBrand() {
       </span>
       <div>
         <strong>সমাজকর্ম বিভাগ</strong>
-        <span>সখিপুর সরকারি কলেজ (সরকারি মুজিব কলেজ)</span>
+        <span>সখীপুর সরকারি কলেজ (সরকারি মুজিব কলেজ)</span>
       </div>
     </div>
   );
