@@ -42,6 +42,12 @@ export const metadata = {
   alternates: {
     canonical: SITE_URL,
   },
+  // Keep the brand asset in public/Images and point the browser tab / home
+  // screen icon at it directly (no duplicate or generated favicon file).
+  icons: {
+    icon: { url: "/Images/Logo-Social.jpg", type: "image/jpeg", sizes: "any" },
+    apple: { url: "/Images/Logo-Social.jpg", type: "image/jpeg" },
+  },
   openGraph: ROOT_OPEN_GRAPH,
   twitter: ROOT_TWITTER,
   robots: ROOT_ROBOTS,
