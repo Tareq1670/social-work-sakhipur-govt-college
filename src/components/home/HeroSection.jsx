@@ -132,7 +132,7 @@ export default function HeroSection() {
               <Image
                 className="hero-image"
                 src={slide.image}
-                alt={slide.alt || slide.eyebrow || slide.title || "হিরো স্লাইড"}
+                alt={slide.alt || slide.eyebrow || slide.title || "সমাজকর্ম বিভাগ, সখিপুর সরকারি কলেজ ক্যাম্পাস"}
                 fill
                 sizes="100vw"
                 fetchPriority={index === 0 ? "high" : "auto"}

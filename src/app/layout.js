@@ -15,7 +15,6 @@ import {
   ROOT_ROBOTS,
   ROOT_TWITTER,
   SITE_KEYWORDS,
-  SITE_URL,
   SITE_NAME_BN,
   TITLE_TEMPLATE,
 } from "@/lib/seo";
@@ -31,7 +30,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL("https://social-work-sakhipur-govt-college-w.vercel.app"),
   title: {
     default: DEFAULT_TITLE,
     template: TITLE_TEMPLATE,
@@ -40,13 +39,15 @@ export const metadata = {
   description: DEFAULT_DESCRIPTION,
   keywords: SITE_KEYWORDS,
   alternates: {
-    canonical: SITE_URL,
+    canonical: "/",
   },
-  // Keep the brand asset in public/Images and point the browser tab / home
-  // screen icon at it directly (no duplicate or generated favicon file).
   icons: {
-    icon: { url: "/Images/Logo-Social.jpg", type: "image/jpeg", sizes: "any" },
-    apple: { url: "/Images/Logo-Social.jpg", type: "image/jpeg" },
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
+      { url: "/icon.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: ["/favicon.ico"],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: ROOT_OPEN_GRAPH,
   twitter: ROOT_TWITTER,
