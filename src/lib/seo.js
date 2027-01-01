@@ -9,8 +9,8 @@ export const SITE_NAME_EN =
   "Social Work Department, Sakhipur Govt. College";
 export const ORGANIZATION_NAME = "সমাজকর্ম বিভাগ, সখিপুর সরকারি কলেজ";
 
-export const SITE_LOGO = `${SITE_URL}/Images/Logo-Social.jpg`;
-export const DEPARTMENT_LOGO = `${SITE_URL}/Images/Logo-Social.jpg`;
+export const SITE_LOGO = `${SITE_URL}/Images/logo-social.png`;
+export const DEPARTMENT_LOGO = `${SITE_URL}/Images/logo-social.png`;
 
 export const DEFAULT_TITLE =
   "সমাজকর্ম বিভাগ, সখিপুর সরকারি কলেজ | Social Work Department, Sakhipur Govt. College";
@@ -117,9 +117,9 @@ const WEBSITE_ID = `${SITE_URL}/#website`;
 
 export function organizationJsonLd() {
   return {
-    "@type": ["EducationalOrganization", "CollegeOrUniversity"],
+    "@type": ["Organization", "EducationalOrganization", "CollegeOrUniversity"],
     "@id": ORGANIZATION_ID,
-    name: SITE_NAME_BN,
+    name: "Social Work Department - Sakhipur Govt. College",
     alternateName: ORGANIZATION_ALTERNATE_NAMES,
     url: SITE_URL,
     logo: SITE_LOGO,
