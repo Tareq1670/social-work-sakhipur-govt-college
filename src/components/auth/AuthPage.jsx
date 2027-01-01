@@ -185,10 +185,24 @@ export default function AuthPage({ mode = "login" }) {
       }
 
       setLoading(true);
-      const { error: err } = await authClient.signUp.email(payload);
-      setLoading(false);
+      let err = null;
+      try {
+        const result = await authClient.signUp.email(payload);
+        err = result.error;
+      } catch {
+        err = { message: "সার্ভারের সাথে সংযোগ করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।" };
+      } finally {
+        setLoading(false);
+      }
       if (err) {
-        setError(err.message || "রেজিস্ট্রেশন ব্যর্থ হয়েছে।");
+        const status = err.status ?? err.statusCode;
+        setError(
+          status === 429
+            ? "অনেকবার চেষ্টা করায় সাময়িকভাবে রেজিস্ট্রেশন বন্ধ হয়েছে। এক মিনিট পর আবার চেষ্টা করুন।"
+            : err.code === "FAILED_TO_CREATE_USER"
+              ? "এই তথ্য দিয়ে অ্যাকাউন্ট তৈরি করা যায়নি। অন্য ইমেইল ব্যবহার করে আবার চেষ্টা করুন অথবা কিছুক্ষণ পরে চেষ্টা করুন।"
+              : err.message || "রেজিস্ট্রেশন ব্যর্থ হয়েছে।"
+        );
         return;
       }
 
