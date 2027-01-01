@@ -54,7 +54,7 @@ function Avatar({ row }) {
   return <span className="dash-avatar-sm">{initial}</span>;
 }
 
-export default function FacultyManageList({ base = "/dashboard/admin" }) {
+export default function FacultyManageList({ base = "/dashboard/admin", embedded = false }) {
   const queryClient = useQueryClient();
   const { data: session } = authClient.useSession();
   const role = session?.user?.role ?? null;
@@ -136,6 +136,21 @@ export default function FacultyManageList({ base = "/dashboard/admin" }) {
 
   return (
     <>
+      {embedded ? (
+      <div className="dash-head-row" style={{ marginBottom: 12 }}>
+        <div>
+          <h2 className="dash-section-title" style={{ margin: 0, fontSize: '1.15rem' }}>শিক্ষক তালিকা</h2>
+          <p className="dash-muted-note" style={{ marginTop: 4 }}>এখান থেকে শিক্ষক যোগ করুন, তথ্য সম্পাদনা করুন, ক্রম বদলান ও প্রকাশ সেট করুন।</p>
+        </div>
+        <button
+          type="button"
+          className="solid-action dash-create-btn"
+          onClick={() => setEditing("new")}
+        >
+          <FaPlus /> নতুন শিক্ষক যোগ করুন
+        </button>
+      </div>
+    ) : (
       <div className="dash-page-head dash-head-row">
         <div>
           <h1>শিক্ষক পরিচিতি ব্যবস্থাপনা</h1>
@@ -152,8 +167,9 @@ export default function FacultyManageList({ base = "/dashboard/admin" }) {
           <FaPlus /> নতুন শিক্ষক যোগ করুন
         </button>
       </div>
+    )}
 
-      <div className="dash-card">
+    <div className="dash-card">
         {isPending ? (
           <LoadingSkeleton variant="table" />
         ) : isError ? (
